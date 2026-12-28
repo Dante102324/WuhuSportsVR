@@ -24,7 +24,7 @@ Setup and safety net (run from the repo root; README has the same commands):
   cmake --build build/core
   ctest --test-dir build/core --output-on-failure
 
-Where things stand: only the foundation exists. docs/state.md is authoritative. The C++ core, repo tools and docs are in place; there is no Quest app, runtime, game profile, free roam, online or setup builder yet. The tests have not been run yet.
+Where things stand: only the foundation exists. docs/state.md is authoritative. GitHub CI run #1 passed; the local Windows safety net has not been run yet. There is no Quest app, runtime, game profile, free roam, online or setup builder yet. The owner has no Quest or Wii U until 4 January, but the first task needs neither.
 
 Your exact first task is P0.4 in docs/roadmap.md:
 1. git pull --ff-only.

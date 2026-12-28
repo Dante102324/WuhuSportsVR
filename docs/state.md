@@ -1,6 +1,6 @@
 # State
 
-This file is authoritative for where the project stands. Read it before any work. Last updated by the foundation commit.
+This file is authoritative for where the project stands. Read it before any work. Last updated after CI run #1.
 
 ## Done
 
@@ -10,11 +10,15 @@ This file is authoritative for where the project stands. Read it before any work
 
 ## Verification status
 
-The core tests, tool tests and repo check were written in a chat without a shell. They have **not been run** yet. The CI workflow exists but its first run has not been observed. Record the first real run in `reports/`.
+GitHub Actions workflow `ci`, run #1 on commit `909fd32`, finished with status Success (18s): core CMake build and CTest, Python tool tests and repo check. Per-step logs were not opened in this chat; the result is from the run summary. No local Windows safety-net run and no real disc validation have been recorded yet. The first PC run and `SP2E01` header/SHA-256 go in the `P0.4` report. Details: [reports/20261228-p0.3-ci-foundation.md](../reports/20261228-p0.3-ci-foundation.md).
 
 ## In progress
 
 - None.
+
+## Availability
+
+The owner has no access to the Wii U or Meta Quest until 4 January (year not stated; seen in the owner's message in this chat). Tasks that need the headset or console wait until then: Quest install and touch testing in `P0.7`, the real-Wiimote spike in `P0.8`, vWii Mii import in `P1.2`, the on-device run in `P1.6` and hardware validation in `P2.1`. `P0.4`, `P0.5` and `P0.6` need only the Windows PC and the disc image.
 
 ## Open questions
 
@@ -26,4 +30,4 @@ The core tests, tool tests and repo check were written in a chat without a shell
 
 ## Next step
 
-`P0.4` in [roadmap.md](roadmap.md): on the Windows PC, run the safety net, validate `<SP2E01_IMAGE>` with `tools/validate_disc.py`, and commit a short report under `reports/`.
+`P0.4` in [roadmap.md](roadmap.md): on the Windows PC, run the safety net, validate `<SP2E01_IMAGE>` with `tools/validate_disc.py`, and commit a short report under `reports/`. It needs no Quest or Wii U.

@@ -17,4 +17,4 @@ Reports must not contain ROM data, translated game code, cooked Nintendo assets,
 
 ## What reports have shown so far
 
-- None yet. The foundation commit contains code and tests written without a shell; the first report should record the first real safety-net run and `SP2E01` validation (`P0.4`).
+- [reports/20261228-p0.3-ci-foundation.md](../reports/20261228-p0.3-ci-foundation.md): GitHub Actions CI run #1 on `909fd32` finished with status Success (18s), covering the Linux core build/CTest, Python tool tests and repo check. No local Windows run and no real `SP2E01` validation yet; those belong to `P0.4`.
