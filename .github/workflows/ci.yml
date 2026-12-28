@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure core
+        run: cmake -S core -B build/core -DCMAKE_BUILD_TYPE=Release
+      - name: Build core
+        run: cmake --build build/core --parallel
+      - name: Run core tests
+        run: ctest --test-dir build/core --output-on-failure
+
+  tools:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run tool tests
+        run: python -m unittest discover -s tools/tests -t . -v
+      - name: Run repo check
+        run: python tools/check_repo.py

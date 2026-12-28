@@ -1,0 +1,51 @@
+# Roadmap
+
+Tasks in order. Status values: `pending`, `in progress`, `done`, `blocked`. Do not start a later task while an earlier one is open unless the owner says so. Each finished task updates this file and `docs/state.md`.
+
+## P0 - Foundation
+
+| ID | Task | Status | Notes |
+| --- | --- | --- | --- |
+| P0.1 | Clean-room repo, licence, gitignore, multi-agent docs system, reports area | done | Foundation commit |
+| P0.2 | Original `core/` input, comfort and room-code modules with unit tests | done | Tests not yet run; see `docs/state.md` |
+| P0.3 | Repo tools (`validate_disc.py`, `check_repo.py`), tool tests and CI workflow | done | CI first run not yet observed |
+| P0.4 | PC baseline and `SP2E01` intake: run the safety net, validate the owner's image, record header and SHA-256 in a report | pending | First task for a PC agent |
+| P0.5 | Pin general infrastructure: Wiicompiled translator/runtime, aurora/Dawn and other libraries; record commits and confirmed licences | pending | Only general infrastructure; no sports hooks from other projects |
+| P0.6 | Windows setup builder skeleton in C#/.NET 8 (Avalonia shell, pinned tool downloads, keystore handling) | pending | Single signed self-contained APK is the target |
+| P0.7 | Quest app shell and OpenXR "hello VR" build, installed on the Quest 3S | pending | No game code yet |
+| P0.8 | Real Wii Remote Classic Bluetooth HID spike on Quest 3S | pending | Raw reports, Nunchuk and MotionPlus; if blocked, document contingency before input work depends on it |
+
+## P1 - First playable vertical slice
+
+| ID | Task | Status | Notes |
+| --- | --- | --- | --- |
+| P1.1 | Own `SP2E01` analysis: extract both game executables, hashes, entry points, own function maps and scene/object logging | pending | No maps or hooks from other sports ports |
+| P1.2 | Both game profiles boot on Quest through the generic runtime and aurora; saves and vWii Miis wired | pending | Wii Sports and Wii Sports Resort |
+| P1.3 | Quest Touch input modes and first-person Bowling in both games | pending | Quest controllers only in this task; real Wiimote is P2.1 |
+| P1.4 | Native-resolution 72 Hz pipeline: stereo, dynamic scale, upscaling, foveation and visual frame pacing | pending | 1832x1920 per eye target |
+| P1.5 | Offline Wuhu Island slice: asset cooker, Wuhu Town/beach/road loop, walk/run/bike/drive, Bowling venue handoff | pending | Slice, not full island |
+| P1.6 | Vertical slice verification: 10-minute frame run, 30-minute soak, offline relaunch, frame trace report | pending | Owner runs on Quest 3S |
+
+## P2 - Complete single-player
+
+| ID | Task | Status | Notes |
+| --- | --- | --- | --- |
+| P2.1 | Real Wii Remote, Nunchuk and MotionPlus support end to end | pending | Up to four remotes; depends on P0.8 |
+| P2.2 | Remaining Wii Sports and all Resort sports/modes with our camera presets | pending | First-person for chosen modes, diorama fallback for the rest |
+| P2.3 | Full Wuhu Island free roam, all sport venues and vehicles | pending | Expands P1.5 |
+| P2.4 | Performance pass across every scene; optional 90 Hz only where stable | pending | 72 Hz remains guaranteed |
+
+## P3 - Online
+
+| ID | Task | Status | Notes |
+| --- | --- | --- | --- |
+| P3.1 | Online protocol, room-code sports lockstep and shared free-roam room | pending | Rooms first; host-authoritative free roam |
+| P3.2 | Dedicated regional room servers and public rooms, with moderation controls | pending | Depends on player numbers and owner decision |
+
+## P4 - Later
+
+| ID | Task | Status | Notes |
+| --- | --- | --- | --- |
+| P4.1 | vWii/Wii cross-play client using the reserved input-frame protocol | pending | Outside the first online release |
+
+The app's task panel is not visible to the PC agents, so a finished task is recorded here and the owner ticks it in the app.

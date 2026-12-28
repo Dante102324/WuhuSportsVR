@@ -1,0 +1,33 @@
+# Clean-room rules
+
+The owner wants Wuhu Sports VR built from the ground up, not copied from other people's game-specific recomp projects. These rules bind every agent.
+
+## Allowed
+
+- General Wii decompilation/recompilation infrastructure and generic libraries: Wiicompiled's translator and generic Wii runtime, aurora, Dawn, SDL3, OpenXR, Jolt Physics, meshoptimizer, libdatachannel/libjuice and similar. Record each in `THIRD-PARTY.md` with its licence, pin and role.
+- General Wii tooling for analysis, extraction and builds: DolphinTool, dtk, compilers, SDKs. Verify licences before linking or vendoring.
+- Public hardware and protocol documentation, including WiiBrew's Wiimote page. Facts learned from documentation are fine; copied code is not.
+- The owner's own disc image and console data at setup time. Nothing from them is committed except facts such as hashes.
+
+## Not allowed as a source
+
+- No code, address maps, hook lists, function offsets, configs, scripts or assets from game-specific recomp projects for these games or their relatives, including ViiSportsResort, sports-collection-nx, SportsRecomp, ResortRecomp, ResortCompiled and similar.
+- Those projects may be read as prior art for general ideas, but every implementation here must be written for this repo. If a specific fact came from reading one of them rather than from our own analysis, log the source in the task report.
+- No game code, ROMs, extracted disc files, cooked Nintendo assets, textures, fonts or Mii dumps are committed.
+
+## Provenance we keep
+
+- `THIRD-PARTY.md`: external code, tools, licences, pins.
+- `docs/code-map.md`: what each original file does.
+- `reports/`: how game-specific facts (hashes, addresses, scene IDs, hook behaviour) were obtained.
+- Every game-specific symbol or offset must trace to our own binary analysis, generated code, runtime log or device test. If it is not verified, mark it `Unknown`.
+
+## Known
+
+- `core/` is original code. The Wiimote report bit layout, report IDs, LED/rumble report bytes and pairing PIN reversal follow WiiBrew's public "Wiimote" page.
+- No third-party source code is currently vendored.
+
+## Unknown
+
+- Exact licence of dtk and libjuice before pinning: see `THIRD-PARTY.md` rows marked "verify".
+- Whether the Wiicompiled runtime needs patching for our Quest layer; decided when `P0.5` starts.
