@@ -9,7 +9,7 @@ Tasks in order. Status values: `pending`, `in progress`, `done`, `blocked`. Do n
 | P0.1 | Clean-room repo, licence, gitignore, multi-agent docs system, reports area | done | Foundation commit |
 | P0.2 | Original `core/` input, comfort and room-code modules with unit tests | done | CI run #1 passed; see `docs/state.md` |
 | P0.3 | Repo tools (`validate_disc.py`, `check_repo.py`), tool tests and CI workflow | done | CI run #1 passed |
-| P0.4 | PC baseline and `SP2E01` intake: run the safety net, validate the owner's image, record header and SHA-256 in a report | pending | PC-only; no Quest or Wii U needed. First task for a PC agent |
+| P0.4 | PC baseline and `SP2E01` intake: run the safety net, validate the owner's image, record header and SHA-256 in a report | in progress | Windows safety-net job added to CI; disc validation still pending (`<SP2E01_IMAGE>` unfilled). PC-only; no Quest or Wii U needed |
 | P0.5 | Pin general infrastructure: Wiicompiled translator/runtime, aurora/Dawn and other libraries; record commits and confirmed licences | pending | PC/internet only; no sports hooks from other projects |
 | P0.6 | Windows setup builder skeleton in C#/.NET 8 (Avalonia shell, pinned tool downloads, keystore handling) | pending | Windows PC only; single signed self-contained APK is the target |
 | P0.7 | OpenXR "hello VR" target: Windows PC build runnable in Meta XR Simulator, plus Quest app shell and Android build | pending | Simulator run needs no Quest. Quest install and device check wait for Quest access (owner away until 4 January) |

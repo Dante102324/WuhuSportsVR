@@ -26,7 +26,7 @@ Setup and safety net (run from the repo root; README has the same commands):
 
 Where things stand: only the foundation exists. docs/state.md is authoritative. GitHub CI run #1 passed; the local Windows safety net has not been run yet. There is no Quest app, runtime, game profile, free roam, online or setup builder yet. The owner has no Quest or Wii U until 4 January, but the first task needs neither. A Windows OpenXR build can later run under Meta XR Simulator on this PC for functional VR tests without the headset; performance, Android Bluetooth and final checks still need the Quest.
 
-Your exact first task is P0.4 in docs/roadmap.md:
+Your exact first task is P0.4 in docs/roadmap.md (currently in progress: the Windows CI safety-net job exists; disc intake is still open):
 1. git pull --ff-only.
 2. Run the safety net above on the unmodified tree. Record exact commands and results. If a dependency is missing, install it on this PC and say what you installed.
 3. Run: python tools/validate_disc.py "<SP2E01_IMAGE>" --json

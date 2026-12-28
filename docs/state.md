@@ -1,6 +1,6 @@
 # State
 
-This file is authoritative for where the project stands. Read it before any work. Last updated after adding the PC OpenXR simulator path.
+This file is authoritative for where the project stands. Read it before any work. Last updated while `P0.4` is in progress.
 
 ## Done
 
@@ -14,7 +14,7 @@ GitHub Actions workflow `ci`, run #1 on commit `909fd32`, finished with status S
 
 ## In progress
 
-- None.
+- `P0.4`: added the Windows safety-net job to CI (not yet observed). Still open: running `tools/validate_disc.py` against `<SP2E01_IMAGE>` and recording its header and SHA-256. This chat has no shell or access to the disc image; that part needs a PC agent.
 
 ## Availability
 
@@ -32,4 +32,4 @@ The owner has no access to the Wii U or Meta Quest until 4 January (year not sta
 
 ## Next step
 
-`P0.4` in [roadmap.md](roadmap.md): on the Windows PC, run the safety net, validate `<SP2E01_IMAGE>` with `tools/validate_disc.py`, and commit a short report under `reports/`. It needs no Quest or Wii U.
+`P0.4` in [roadmap.md](roadmap.md): run `tools/validate_disc.py` on the Windows PC against `<SP2E01_IMAGE>` and commit the `SP2E01` header/SHA-256 report under `reports/`. The Windows CI baseline is in place; no Quest or Wii U is needed.

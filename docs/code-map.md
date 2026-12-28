@@ -24,7 +24,7 @@ Every tracked code module, script, test and workflow. No game runtime, Quest she
 | `tools/tests/__init__.py` | Marks the tool tests package. | support file |
 | `tools/tests/test_check_repo.py` | Checks that the current repo passes and that a missing-doc fixture fails. | passed in CI run #1 |
 | `tools/tests/test_validate_disc.py` | Synthetic-header tests for accepted/rejected IDs, magic and truncation. | passed in CI run #1 |
-| `.github/workflows/ci.yml` | CI: core CMake build and CTest, Python tool tests, repo check. No ROM. | run #1 passed (18s) |
+| `.github/workflows/ci.yml` | CI on `ubuntu-latest` and `windows-latest`: core CMake build and CTest, Python tool tests, repo check. No ROM. | Linux run #1 passed; Windows job first run pending |
 | `reports/README.md` | Report naming and content rules. | documentation |
 
 ## Known
@@ -32,9 +32,10 @@ Every tracked code module, script, test and workflow. No game runtime, Quest she
 - This table covers all code files in the repository. `reports/20261228-p0.3-ci-foundation.md` is not code.
 - `core/` has no third-party code and no platform or GPU dependency.
 - CI run #1 on commit `909fd32` passed on Linux (core build/CTest, tool tests, repo check).
+- The workflow also defines a `windows-latest` job with the same checks (added under `P0.4`); its first run has not been observed.
 
 ## Unknown
 
-- Windows-specific compile behaviour of `core/` has not been observed.
+- Windows-specific compile behaviour of `core/` has not been observed yet.
 - The per-step CI logs were not opened; only the run summary was seen.
 - No Android, Quest, runtime, builder or game-profile code exists yet.
