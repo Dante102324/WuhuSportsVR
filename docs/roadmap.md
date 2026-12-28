@@ -12,18 +12,18 @@ Tasks in order. Status values: `pending`, `in progress`, `done`, `blocked`. Do n
 | P0.4 | PC baseline and `SP2E01` intake: run the safety net, validate the owner's image, record header and SHA-256 in a report | pending | PC-only; no Quest or Wii U needed. First task for a PC agent |
 | P0.5 | Pin general infrastructure: Wiicompiled translator/runtime, aurora/Dawn and other libraries; record commits and confirmed licences | pending | PC/internet only; no sports hooks from other projects |
 | P0.6 | Windows setup builder skeleton in C#/.NET 8 (Avalonia shell, pinned tool downloads, keystore handling) | pending | Windows PC only; single signed self-contained APK is the target |
-| P0.7 | Quest app shell and OpenXR "hello VR" build, installed on the Quest 3S | pending | Build can start on PC; install and device check wait for Quest access (owner away until 4 January) |
-| P0.8 | Real Wii Remote Classic Bluetooth HID spike on Quest 3S | pending | Needs Quest; owner away until 4 January (year not stated). Raw reports, Nunchuk and MotionPlus; if blocked, document contingency before input work depends on it |
+| P0.7 | OpenXR "hello VR" target: Windows PC build runnable in Meta XR Simulator, plus Quest app shell and Android build | pending | Simulator run needs no Quest. Quest install and device check wait for Quest access (owner away until 4 January) |
+| P0.8 | Real Wii Remote Classic Bluetooth HID spike on Quest 3S | pending | Needs Quest for the Android Bluetooth layer; the simulator only supplies simulated Touch controllers. Owner away until 4 January (year not stated). If raw HID is blocked, document contingency before input work depends on it |
 
 ## P1 - First playable vertical slice
 
 | ID | Task | Status | Notes |
 | --- | --- | --- | --- |
 | P1.1 | Own `SP2E01` analysis: extract both game executables, hashes, entry points, own function maps and scene/object logging | pending | No maps or hooks from other sports ports |
-| P1.2 | Both game profiles boot on Quest through the generic runtime and aurora; saves and vWii Miis wired | pending | Wii Sports and Wii Sports Resort; vWii Mii export needs Wii U access (owner away until 4 January) |
-| P1.3 | Quest Touch input modes and first-person Bowling in both games | pending | Quest controllers only in this task; real Wiimote is P2.1 |
-| P1.4 | Native-resolution 72 Hz pipeline: stereo, dynamic scale, upscaling, foveation and visual frame pacing | pending | 1832x1920 per eye target |
-| P1.5 | Offline Wuhu Island slice: asset cooker, Wuhu Town/beach/road loop, walk/run/bike/drive, Bowling venue handoff | pending | Slice, not full island |
+| P1.2 | Both game profiles boot on Quest through the generic runtime and aurora; saves and vWii Miis wired | pending | Wii Sports and Wii Sports Resort. Check disc Mii resources first; owner's vWii Mii export waits for Wii U access (owner away until 4 January) |
+| P1.3 | Quest Touch input modes and first-person Bowling in both games | pending | Quest controllers only in this task; real Wiimote is P2.1. Simulated Touch controllers in Meta XR Simulator allow functional PC checks before the Quest is available |
+| P1.4 | Native-resolution 72 Hz pipeline: stereo, dynamic scale, upscaling, foveation and visual frame pacing | pending | 1832x1920 per eye target. Simulator checks stereo output and UI; only the Quest 3S validates 72 Hz, foveation and frame pacing |
+| P1.5 | Offline Wuhu Island slice: asset cooker, Wuhu Town/beach/road loop, walk/run/bike/drive, Bowling venue handoff | pending | Slice, not full island. Logic can be exercised in the PC simulator before Quest access |
 | P1.6 | Vertical slice verification: 10-minute frame run, 30-minute soak, offline relaunch, frame trace report | pending | Owner runs on Quest 3S; after 4 January |
 
 ## P2 - Complete single-player

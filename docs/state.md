@@ -1,6 +1,6 @@
 # State
 
-This file is authoritative for where the project stands. Read it before any work. Last updated after CI run #1.
+This file is authoritative for where the project stands. Read it before any work. Last updated after adding the PC OpenXR simulator path.
 
 ## Done
 
@@ -18,7 +18,7 @@ GitHub Actions workflow `ci`, run #1 on commit `909fd32`, finished with status S
 
 ## Availability
 
-The owner has no access to the Wii U or Meta Quest until 4 January (year not stated; seen in the owner's message in this chat). Tasks that need the headset or console wait until then: Quest install and touch testing in `P0.7`, the real-Wiimote spike in `P0.8`, vWii Mii import in `P1.2`, the on-device run in `P1.6` and hardware validation in `P2.1`. `P0.4`, `P0.5` and `P0.6` need only the Windows PC and the disc image.
+The owner has no access to the Wii U or Meta Quest until 4 January (year not stated; seen in the owner's messages in this chat). A Windows native OpenXR build can run under Meta XR Simulator on the PC, so functional VR work does not have to wait for the headset: `P0.7` now includes a Windows simulator target, and simulated Touch input and visual checks can be exercised in `P1.3` and `P1.4`. The simulator does not reproduce Quest performance, thermals, foveation, Android Bluetooth or the Quest OS. Real Quest install and Touch checks (`P0.7`), the real-Wiimote HID spike (`P0.8`), the on-device run (`P1.6`) and hardware validation (`P2.1`) still wait for the Quest. The owner's own vWii Miis (`P1.2`) wait for the Wii U; booting with default or temporary Miis should be tried first. `P0.4`, `P0.5` and `P0.6` need only the PC and disc image.
 
 ## Open questions
 
@@ -27,6 +27,8 @@ The owner has no access to the Wii U or Meta Quest until 4 January (year not sta
 3. What are the exact SHA-256 hashes and internal layout of the owner's `SP2E01` disc and its two game executables? Unknown; `tools/validate_disc.py` reads only the header. Seen in `docs/data-and-licences.md`.
 4. Which Wiicompiled and aurora commits will be pinned, and are all dependency licences confirmed? Unknown; table in `THIRD-PARTY.md` has no pins yet.
 5. Is the owner's dump a raw ISO, or does it need conversion from RVZ/WBFS before the current validator can read it? Unknown.
+6. Does `SP2E01` contain Mii face resources (`RFLRes01.arc` / `RFL_Res.dat`), so face parts come from the disc instead of firmware or vWii NAND? Unknown; verify on the extracted disc in `P1.1`. See `docs/data-and-licences.md`.
+7. Will any system file still be missing once the disc and free replacement IPL fonts are available, or is NUSDownloader needed as a fallback? Unknown; hold off on downloading firmware until `P1.1` / `P1.2` show a gap.
 
 ## Next step
 

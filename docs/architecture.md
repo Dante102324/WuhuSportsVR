@@ -24,7 +24,7 @@ Wiimote helpers also build LED/rumble and data-reporting output reports, and com
 
 ## Planned parts (not in the repo yet)
 
-- **Quest app**: Android/Kotlin launcher and one native arm64 library per game profile in a fresh process.
+- **OpenXR targets**: one OpenXR/Vulkan rendering and input layer with two platform targets: a Windows x64 development build for Meta XR Simulator and an Android arm64 Quest build. The Quest app adds a Kotlin launcher and loads one native game library per profile in a fresh process. The PC target is for functional checks with simulated head and Touch input; it does not reproduce Quest performance, foveation, thermals, Android Bluetooth or the Quest OS.
 - **Generic runtime**: pinned Wiicompiled translator/runtime plus aurora/Dawn, adapted for Quest. No game-specific hooks yet.
 - **Game profiles**: our own SP2E01 validation, extraction, analysis, function maps, scene/object hooks and first-person camera rigs. `docs/roadmap.md` orders this work.
 - **VR and resolution**: OpenXR at 1832x1920 per eye, 72 Hz default, multiview stereo, dynamic internal scale with EASU/RCAS upscaling, foveation, frame interpolation and high-resolution panels.
@@ -44,9 +44,11 @@ Wiimote helpers also build LED/rumble and data-reporting output reports, and com
 - The implemented code has no dependency on a GPU, OpenXR, Android or a Wii disc.
 - Pointer coordinates are canonical (0-1023 left-to-right, 0-767 top-to-bottom), not raw IR sensor values.
 - Quest motion scaling constants are initial approximations, not calibrated against Wii hardware.
+- Meta's download page describes Meta XR Simulator (Windows version 210.0 when checked) as a lightweight OpenXR runtime for simulating Meta VR devices at the OpenXR API level. Meta's own setup notes say native OpenXR desktop builds can run under it and that it is for functional testing, not hardware performance parity.
 
 ## Unknown
 
-- Real Quest controller axis conventions and the required transform into Wii body axes: to be measured in the Quest shell task.
+- Real Quest controller axis conventions and the required transform into Wii body axes: to be measured in the Quest shell task; simulated controller values in Meta XR Simulator still need checking.
 - Real Wiimote HID access on Horizon OS; spike pending.
-- Actual frame-rate cost of the planned VR renderer and free-roam scene; no measurements exist.
+- Actual frame-rate cost of the planned VR renderer and free-roam scene; no measurements exist. The simulator cannot answer Quest performance questions.
+- Whether the Windows OpenXR target starts cleanly under Meta XR Simulator with our chosen Vulkan/Dawn setup; not run yet.

@@ -25,6 +25,8 @@ These are planned as setup-time tools and are not bundled unless stated:
 
 - DolphinTool (Dolphin Emulator project) for disc extraction; GPL-2.0-or-later (verify).
 - dtk (decomp-toolkit) for binary analysis; licence to verify before use.
+- Meta XR Simulator (Meta) for no-headset OpenXR functional testing on Windows; proprietary Meta tool, not redistributed. Windows version 210.0 was listed on Meta's download page when checked.
+- NUSDownloader (WB3000 / WiiDatabase mod) as an optional Wii system-title download/decrypt fallback; open-source GPL-3.0 (verify), not yet used. Downloaded system content is the owner's responsibility and stays out of git.
 - .NET 8 SDK for the Wiicompiled translator and planned setup builder.
 - Android SDK/NDK and JDK for building the Quest app.
 - CMake, Ninja or Make, and a C++20 compiler.

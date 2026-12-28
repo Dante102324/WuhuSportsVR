@@ -32,12 +32,24 @@ Checks that required root/docs files exist, factual docs contain `## Known` and 
 
 `core/` builds `wuhu_core_tests`; CTest runs the same binary. Tests cover input frame wire round-trip and validation, report parsing and output helpers, pairing PIN reversal, Quest mapping modes, snap turn latching and room codes.
 
+## Meta XR Simulator (planned PC dev loop)
+
+Not a repo tool and not set up yet. Meta's Windows download page describes Meta XR Simulator (version 210.0 when checked) as a lightweight OpenXR runtime that simulates Meta VR devices at the OpenXR API level. Meta's setup notes say native OpenXR desktop builds can run under it, with simulated head tracking and Quest Touch controller input from keyboard and mouse.
+
+- `P0.7` adds a Windows OpenXR build target so the app can be tried without a headset.
+- Useful before 4 January for functional checks of menus, input mapping, stereo output and the free-roam scene.
+- Not a Quest emulator: it does not run the Android APK, Quest OS, Android Bluetooth HID, or give valid Quest frame-rate, thermal or foveation results. Simulator input and shader results can differ from device.
+- Official pages: `https://developers.meta.com/vr/downloads/package/meta-xr-simulator-windows/` and Meta's "Meta XR Simulator" skill in `meta-quest/agentic-tools`.
+
 ## Known
 
 - Tool flags and exit codes above match the code in `tools/`.
 - `validate_disc.py` uses only the Python standard library.
+- Meta XR Simulator facts above come from Meta's download page and Meta's public setup notes; the simulator has not been installed or run for this project.
 
 ## Unknown
 
+- Exact install path, runtime activation method and OpenXR startup flags on the owner's PC.
+- Whether window simulator input works with our OpenXR action bindings without extra configuration.
 - No tool has been run against a real `SP2E01` image yet.
 - Setup builder, Android build scripts and device commands do not exist yet.
