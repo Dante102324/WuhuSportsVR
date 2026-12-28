@@ -18,3 +18,4 @@ Reports must not contain ROM data, translated game code, cooked Nintendo assets,
 ## What reports have shown so far
 
 - [reports/20261228-p0.3-ci-foundation.md](../reports/20261228-p0.3-ci-foundation.md): GitHub Actions CI run #1 on `909fd32` finished with status Success (18s), covering the Linux core build/CTest, Python tool tests and repo check. No local Windows run and no real `SP2E01` validation yet; those belong to `P0.4`.
+- [reports/20261228-p0.4-windows-safety-net.md](../reports/20261228-p0.4-windows-safety-net.md): CI run #4 on `caf1f7a` passed on a GitHub-hosted `windows-latest` runner (MSVC build, CTest, Python tool tests, repo check). `P0.4` stays in progress until `SP2E01` is validated on the owner's image.

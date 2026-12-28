@@ -45,12 +45,13 @@ Not a repo tool and not set up yet. Meta's Windows download page describes Meta 
 
 - Tool flags and exit codes above match the code in `tools/`.
 - `validate_disc.py` uses only the Python standard library.
-- `.github/workflows/ci.yml` runs the core and tool checks on `ubuntu-latest` and `windows-latest`. The Windows job was added for the `P0.4` PC baseline; its first result was not yet observed when added.
+- `.github/workflows/ci.yml` runs the core and tool checks on `ubuntu-latest` and `windows-latest`. The Windows job passed in CI run #4 (GitHub-hosted runner only; the owner's PC has not run it).
 - Meta XR Simulator facts above come from Meta's download page and Meta's public setup notes; the simulator has not been installed or run for this project.
 
 ## Unknown
 
 - Exact install path, runtime activation method and OpenXR startup flags on the owner's PC.
 - Whether window simulator input works with our OpenXR action bindings without extra configuration.
+- The owner's local Windows PC has not run the safety net yet (CI's Windows job uses GitHub's runner).
 - No tool has been run against a real `SP2E01` image yet.
 - Setup builder, Android build scripts and device commands do not exist yet.

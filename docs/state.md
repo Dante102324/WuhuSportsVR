@@ -1,6 +1,6 @@
 # State
 
-This file is authoritative for where the project stands. Read it before any work. Last updated while `P0.4` is in progress.
+This file is authoritative for where the project stands. Read it before any work. Last updated after the Windows CI baseline passed.
 
 ## Done
 
@@ -10,11 +10,11 @@ This file is authoritative for where the project stands. Read it before any work
 
 ## Verification status
 
-GitHub Actions workflow `ci`, run #1 on commit `909fd32`, finished with status Success (18s): core CMake build and CTest, Python tool tests and repo check. Per-step logs were not opened in this chat; the result is from the run summary. No local Windows safety-net run and no real disc validation have been recorded yet. The first PC run and `SP2E01` header/SHA-256 go in the `P0.4` report. Details: [reports/20261228-p0.3-ci-foundation.md](../reports/20261228-p0.3-ci-foundation.md).
+GitHub Actions workflow `ci` runs on `ubuntu-latest` and `windows-latest`. Run #4 on commit `caf1f7a` completed with status Success (46s): Linux core build/CTest and tool checks, plus a `windows` job that passed the core build/CTest (MSVC), Python tool tests and repo check. Per-step logs were not opened; the result is from the run summary. Details: [reports/20261228-p0.4-windows-safety-net.md](../reports/20261228-p0.4-windows-safety-net.md). Still unverified: the owner's own PC, and any real `SP2E01` image.
 
 ## In progress
 
-- `P0.4`: added the Windows safety-net job to CI (not yet observed). Still open: running `tools/validate_disc.py` against `<SP2E01_IMAGE>` and recording its header and SHA-256. This chat has no shell or access to the disc image; that part needs a PC agent.
+- `P0.4`: Windows CI baseline passed. Still open: running `tools/validate_disc.py` against `<SP2E01_IMAGE>` and recording its header and SHA-256. This chat has no shell or access to the disc image; that part needs a PC agent.
 
 ## Availability
 

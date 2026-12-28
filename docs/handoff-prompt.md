@@ -24,7 +24,7 @@ Setup and safety net (run from the repo root; README has the same commands):
   cmake --build build/core
   ctest --test-dir build/core --output-on-failure
 
-Where things stand: only the foundation exists. docs/state.md is authoritative. GitHub CI run #1 passed; the local Windows safety net has not been run yet. There is no Quest app, runtime, game profile, free roam, online or setup builder yet. The owner has no Quest or Wii U until 4 January, but the first task needs neither. A Windows OpenXR build can later run under Meta XR Simulator on this PC for functional VR tests without the headset; performance, Android Bluetooth and final checks still need the Quest.
+Where things stand: only the foundation exists. docs/state.md is authoritative. GitHub CI now passes on both Linux and Windows (run #4), but the safety net has not been run on this PC and no real `SP2E01` image has been validated. There is no Quest app, runtime, game profile, free roam, online or setup builder yet. The owner has no Quest or Wii U until 4 January, but the first task needs neither. A Windows OpenXR build can later run under Meta XR Simulator on this PC for functional VR tests without the headset; performance, Android Bluetooth and final checks still need the Quest.
 
 Your exact first task is P0.4 in docs/roadmap.md (currently in progress: the Windows CI safety-net job exists; disc intake is still open):
 1. git pull --ff-only.
