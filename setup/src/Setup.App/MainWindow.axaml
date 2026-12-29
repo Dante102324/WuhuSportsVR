@@ -1,0 +1,35 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="WuhuSportsVR.Setup.App.MainWindow"
+        Title="Wuhu Sports VR setup (skeleton)"
+        Width="760" Height="640">
+  <ScrollViewer>
+    <StackPanel Margin="16" Spacing="8">
+      <TextBlock Text="Wuhu Sports VR setup - skeleton" FontSize="20" />
+      <TextBlock TextWrapping="Wrap"
+                 Text="Pinned tools are downloaded into the gitignored .tools/setup folder and checked by size and SHA-256. No game data is downloaded. The APK build is added in a later task." />
+
+      <TextBlock Text="Pinned tools" FontWeight="Bold" Margin="0,8,0,0" />
+      <ListBox x:Name="ToolList" Height="120" />
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button x:Name="CheckToolsButton" Content="Check tools" Click="OnCheckTools" />
+        <Button x:Name="DownloadToolsButton" Content="Download missing tools" Click="OnDownloadTools" />
+      </StackPanel>
+
+      <TextBlock Text="APK signing keystore" FontWeight="Bold" Margin="0,8,0,0" />
+      <TextBlock TextWrapping="Wrap"
+                 Text="The keystore must stay outside the repository. Signing properties are written only to local/android/keystore.properties (gitignored)." />
+      <TextBox x:Name="KeystorePathBox" Watermark="Keystore path (.jks or .keystore)" />
+      <TextBox x:Name="AliasBox" Watermark="Key alias" />
+      <TextBox x:Name="StorePasswordBox" PasswordChar="*" Watermark="Store password" />
+      <TextBox x:Name="KeyPasswordBox" PasswordChar="*" Watermark="Key password" />
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button x:Name="ValidateKeystoreButton" Content="Validate keystore" Click="OnValidateKeystore" />
+        <Button x:Name="WriteKeystoreButton" Content="Write local signing properties" Click="OnWriteKeystore" />
+      </StackPanel>
+
+      <TextBlock Text="Log" FontWeight="Bold" Margin="0,8,0,0" />
+      <TextBox x:Name="LogBox" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" Height="120" />
+    </StackPanel>
+  </ScrollViewer>
+</Window>

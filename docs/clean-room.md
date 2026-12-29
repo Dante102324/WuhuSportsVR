@@ -25,7 +25,7 @@ The owner wants Wuhu Sports VR built from the ground up, not copied from other p
 ## Known
 
 - `core/` is original code. The Wiimote report bit layout, report IDs, LED/rumble report bytes and pairing PIN reversal follow WiiBrew's public "Wiimote" page.
-- No third-party source code is currently vendored. Pins and confirmed licences are in `THIRD-PARTY.md` (`P0.5`).
+- No third-party source code is currently vendored. Pins and confirmed licences are in `THIRD-PARTY.md` (`P0.5`). The setup builder (`setup/`, `P0.6`) links Avalonia 11.3.24 (MIT) and test packages from NuGet; its pinned `dtk` download is verified by SHA-256 into a gitignored cache.
 
 ## Unknown
 

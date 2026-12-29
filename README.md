@@ -36,12 +36,23 @@ To inspect your extracted disc folder (`SP2E01` WBFS dump unpacked into the Dolp
 python3 tools/validate_disc.py "<SP2E01_FOLDER>" --json
 ```
 
+Setup builder skeleton (Windows, .NET 8 SDK):
+
+```sh
+dotnet build setup/WuhuSportsVR.Setup.sln -c Release
+dotnet test setup/tests/Setup.Core.Tests/Setup.Core.Tests.csproj -c Release
+dotnet run --project setup/src/Setup.App -c Release -- --verify-tools
+```
+
+`--verify-tools` downloads the pinned tools listed in `setup/pins/tools.json` into the gitignored `.tools/setup/` folder and checks their size and SHA-256.
+
 ## Layout
 
 | Path | Purpose |
 | --- | --- |
 | `core/` | Original C++20 library and unit tests: Wii input frames, Wiimote report parsing, Quest controller mapping, comfort turning, room codes. |
 | `tools/` | Python repo checks, disc header validator, and their tests. |
+| `setup/` | Windows setup builder skeleton: .NET 8 Avalonia app, core library, tests and pinned tool list. No APK build yet. |
 | `docs/` | Rules, state, architecture, formats, code map, roadmap and handoff material. |
 | `reports/` | Curated text verification reports. No raw logs or binary captures. |
 | `.github/` | CI for the core tests, tool tests and repo check. |

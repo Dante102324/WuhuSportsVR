@@ -20,9 +20,11 @@ None vendored or linked yet. General infrastructure is allowed by the clean-room
 | meshoptimizer | `zeux/meshoptimizer` | LODs and mesh processing | MIT | `f2b5da2c1fbc763a63f273c0f26fcf7e99e974ce` (2026-12-29) | planned |
 | libdatachannel | `paullouisageneau/libdatachannel` | Online transport (ICE, DTLS, data channels) | MPL-2.0 | `93d430e7a84e552de55c8d39a3a4ce74e11b017c` (2026-12-29) | planned |
 | libjuice | `paullouisageneau/libjuice` | ICE transport used by libdatachannel | MPL-2.0 | `9e07c2bfbcb09229240f784f9f84c47e2526f6ff` (2026-12-25) | planned |
+| Avalonia | `AvaloniaUI/Avalonia` (NuGet 11.3.24) | Window shell for the Windows setup builder | MIT | NuGet package 11.3.24 (used by `setup/`); no git pin | linked in `setup/src/Setup.App` (P0.6) |
 
 Notes:
 
+- The setup builder (`P0.6`) references Avalonia 11.3.24, Avalonia.Desktop 11.3.24 and Avalonia.Themes.Fluent 11.3.24 (MIT) from NuGet, and test-only packages xUnit 2.9.3, xunit.runner.visualstudio 2.8.2 and Microsoft.NET.Test.Sdk 17.11.1. No other third-party code is linked yet.
 - Wiicompiled's own `THIRD-PARTY-NOTICES.md` lists transitive components it uses: Dolphin data files and Riivolution port (GPL-2.0-or-later), pugixml (MIT), Crypto++ 8.9.0 (Boost Software License 1.0), toml11 4.4.0 (MIT), YamlDotNet (MIT), libco (ISC), Mbed TLS 3.6.7 (Apache-2.0 or GPL-2.0-or-later), DirectXShaderCompiler (NCSA), libusb (LGPL-2.1-or-later, linked into SDL on Windows), Abseil (Apache-2.0), Dear ImGui (MIT), {fmt} (MIT), xxHash (BSD-2-Clause), zlib (zlib), libpng (PNG Reference Library License v2), FreeType 2.14.3 (FreeType License), Zstandard 1.5.7 (BSD-3-Clause), SQLite (public domain), Tracy (BSD-3-Clause), C++/WinRT (MIT), nodtool (MIT or Apache-2.0), magic_enum (MIT, in aurora), libogc-derived SRAM structures (zlib-style, in aurora). Which of these are needed on Android is `Unknown`; confirm when linking.
 - Wiicompiled builds with a fetched prebuilt Dawn `v20260603.191052` and SDL 3.4.4. Whether the pinned Dawn and SDL commits work with the pinned aurora fork is `Unknown`; check in `P0.7`.
 - MPL-2.0 (libdatachannel, libjuice) is compatible with GPL-3.0 through its secondary-licence clause; the MPL files stay under MPL-2.0.

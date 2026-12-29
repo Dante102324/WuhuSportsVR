@@ -1,6 +1,6 @@
 # State
 
-This file is authoritative for where the project stands. Read it before any work. Last updated after P0.5 completed on the owner's Windows PC.
+This file is authoritative for where the project stands. Read it before any work. Last updated after P0.6 completed on the owner's Windows PC.
 
 ## Done
 
@@ -9,14 +9,15 @@ This file is authoritative for where the project stands. Read it before any work
 - Python tools and tests: `tools/validate_disc.py` (validates an extracted `SP2E01` disc folder via `sys/boot.bin`, reports layout and hashes system files) and `tools/check_repo.py` (required files, doc sections, no tracked artefacts).
 - `P0.4`: safety net passed on the owner's Windows PC (Python 3.15.2; CMake 4.5.2 and MinGW-w64 GCC 16.2.0 installed via Scoop; no MSVC, so CMake used `-G "MinGW Makefiles"`). `tools/validate_disc.py` accepted the owner's extracted `SP2E01` folder: header `SP2E01`, disc number 0, version 0, magic ok; `sys/` (all five files) and `files/` present; system-file SHA-256 recorded in [reports/20261229-p0.4-sp2e01-intake.md](../reports/20261229-p0.4-sp2e01-intake.md).
 - `P0.5`: general infrastructure pinned in `THIRD-PARTY.md` from the GitHub REST API on 2026-12-29: Wiicompiled translator/generic runtime (`patchzyy/Wiicompiled`, GPL-3.0, `0978434`), its aurora submodule (`patchzyy/aurora-wiicompiled`, MIT, `d07b6c4`; upstream `encounter/aurora`, MIT, `f77492f`), Dawn (BSD-3-Clause), SDL3 (zlib), OpenXR-SDK (Apache-2.0, 1.1.67), Jolt Physics (MIT), meshoptimizer (MIT), libdatachannel and libjuice (MPL-2.0), and tools Dolphin (GPL-2.0-or-later), dtk (Apache-2.0/MIT), NUSDownloader (GPL-3.0). Nothing vendored, cloned or built. Report: [reports/20261229-p0.5-infrastructure-pins.md](../reports/20261229-p0.5-infrastructure-pins.md).
+- `P0.6`: setup builder skeleton under `setup/` (C#/.NET 8 solution): `Setup.Core` (pin manifest validation, SHA-256/size download cache in `.tools/setup/`, keystore path rules and `local/android/keystore.properties` writer), `Setup.App` (Avalonia 11.3.24 window shell, plus headless `--verify-tools`), `Setup.Core.Tests` (26 xUnit tests) and `setup/pins/tools.json` with one pin (`dtk` 1.9.1, Windows x64, SHA-256 verified by a real download). `.NET 8 SDK 8.0.428` was installed on the owner's PC with `dotnet-install.ps1`. CI has a new `setup` job. No APK build or signing yet; the window was not opened. Report: [reports/20261229-p0.6-setup-builder-skeleton.md](../reports/20261229-p0.6-setup-builder-skeleton.md).
 
 ## Verification status
 
-GitHub Actions workflow `ci` runs on `ubuntu-latest` and `windows-latest`. Run #4 on commit `caf1f7a` completed with status Success (46s): Linux core build/CTest and tool checks, plus a `windows` job that passed the core build/CTest (MSVC), Python tool tests and repo check. Per-step logs were not opened; the result is from the run summary. Details: [reports/20261228-p0.4-windows-safety-net.md](../reports/20261228-p0.4-windows-safety-net.md). Run #6 on commit `480082f` also passed (42s) with the updated extracted-folder validator tests; details in [reports/20261229-p0.4-folder-validator.md](../reports/20261229-p0.4-folder-validator.md). Run #8 on commit `311d53d` passed after the P0.4 push. Local Windows PC runs on 2026-12-29: on base `53ab0be` the full safety net passed and `validate_disc.py` accepted the real extracted `SP2E01` folder ([reports/20261229-p0.4-sp2e01-intake.md](../reports/20261229-p0.4-sp2e01-intake.md)); on base `311d53d` the safety net passed before and after the `P0.5` doc edits ([reports/20261229-p0.5-infrastructure-pins.md](../reports/20261229-p0.5-infrastructure-pins.md)). The P0.5 commit is not pushed yet, so CI has not run on it.
+GitHub Actions workflow `ci` runs on `ubuntu-latest` and `windows-latest`, plus a `setup` job on `windows-latest` with .NET 8. Run #4 on commit `caf1f7a` completed with status Success (46s): Linux core build/CTest and tool checks, plus a `windows` job that passed the core build/CTest (MSVC), Python tool tests and repo check. Per-step logs were not opened; the result is from the run summary. Details: [reports/20261228-p0.4-windows-safety-net.md](../reports/20261228-p0.4-windows-safety-net.md). Run #6 on commit `480082f` also passed (42s) with the updated extracted-folder validator tests; details in [reports/20261229-p0.4-folder-validator.md](../reports/20261229-p0.4-folder-validator.md). Run #8 on commit `311d53d` passed after the P0.4 push. Run #9 on commit `2699242` passed after the P0.5 push, before the `setup` CI job existed. Local Windows PC runs on 2026-12-29: on base `53ab0be` the full safety net passed and `validate_disc.py` accepted the real extracted `SP2E01` folder ([reports/20261229-p0.4-sp2e01-intake.md](../reports/20261229-p0.4-sp2e01-intake.md)); on base `311d53d` the safety net passed before and after the `P0.5` doc edits ([reports/20261229-p0.5-infrastructure-pins.md](../reports/20261229-p0.5-infrastructure-pins.md)); on base `2699242` the safety net passed and the setup builder built, passed 26/26 tests and verified the real `dtk` download ([reports/20261229-p0.6-setup-builder-skeleton.md](../reports/20261229-p0.6-setup-builder-skeleton.md)). The P0.6 commit is not pushed yet, so CI (including the new `setup` job) has not run on it.
 
 ## In progress
 
-- Nothing in progress. Next pending task: `P0.6`.
+- Nothing in progress. Next pending task: `P0.7`.
 
 ## Availability
 
@@ -31,7 +32,8 @@ The owner has no access to the Wii U or Meta Quest until 4 January (year not sta
 5. The owner's WBFS extraction layout is known: a wrapper folder with `DATA/` holding `sys/`, `files/`, `disc/`, `cert.bin`, `h3.bin`, `ticket.bin`, `tmd.bin`, with `sys/boot.bin` at `DATA/sys/boot.bin`. The validator accepted it as one nested folder.
 6. Does `SP2E01` contain Mii face resources (`RFLRes01.arc` / `RFL_Res.dat`), so face parts come from the disc instead of firmware or vWii NAND? Unknown; verify on the extracted disc in `P1.1`. See `docs/data-and-licences.md`.
 7. Will any system file still be missing once the disc and free replacement IPL fonts are available, or is NUSDownloader needed as a fallback? Unknown; hold off on downloading firmware until `P1.1` / `P1.2` show a gap.
+8. Setup builder: the Avalonia window was never opened or viewed; which extra tools (LLVM, Android SDK/NDK, .NET for the translator) the builder must download and their pins; whether the real APK build and signing work. Check in `P0.7` and later tasks.
 
 ## Next step
 
-`P0.6` in [roadmap.md](roadmap.md): Windows setup builder skeleton in C#/.NET 8 (Avalonia shell, pinned tool downloads, keystore handling); Windows PC only, single signed self-contained APK is the target. The handoff prompt in [handoff-prompt.md](handoff-prompt.md) has the first-task steps.
+`P0.7` in [roadmap.md](roadmap.md): OpenXR "hello VR" target: Windows PC build runnable in Meta XR Simulator, plus Quest app shell and Android build. The handoff prompt in [handoff-prompt.md](handoff-prompt.md) has the first-task steps.

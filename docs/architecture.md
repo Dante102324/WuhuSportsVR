@@ -2,7 +2,7 @@
 
 ## What exists now
 
-Only the foundation library exists. It is a dependency-free C++20 static library, `wuhu_core`, under `core/`, plus the Python repo tools.
+The foundation library exists: a dependency-free C++20 static library, `wuhu_core`, under `core/`, plus the Python repo tools. A Windows setup builder skeleton exists under `setup/` (C#/.NET 8, Avalonia 11.3.24): pinned tool downloads with size and SHA-256 checks into the gitignored `.tools/setup/`, keystore path validation and `local/android/keystore.properties` output. It does not build or sign an APK yet, and its window has not been opened.
 
 ### Input pipeline (implemented, unverified on hardware)
 
@@ -30,7 +30,7 @@ Wiimote helpers also build LED/rumble and data-reporting output reports, and com
 - **VR and resolution**: OpenXR at 1832x1920 per eye, 72 Hz default, multiview stereo, dynamic internal scale with EASU/RCAS upscaling, foveation, frame interpolation and high-resolution panels.
 - **Free roam**: native C++ Wuhu Island mode with setup-time asset cooking, Jolt Physics, own Mii renderer, venue markers that launch recompiled sports.
 - **Online**: our own protocol (libdatachannel/libjuice), Go room service, 60 Hz input lockstep for sports, host-authoritative shared free roam first, headless room servers later.
-- **Setup builder**: Windows x64 C#/.NET 8 app producing one self-contained signed APK.
+- **Setup builder**: Windows x64 C#/.NET 8 Avalonia app producing one self-contained signed APK. Skeleton in `setup/`; the APK build, tool downloads beyond the pinned list and signing are still to be added.
 
 ## Constraints that shape the design
 
@@ -52,3 +52,5 @@ Wiimote helpers also build LED/rumble and data-reporting output reports, and com
 - Real Wiimote HID access on Horizon OS; spike pending.
 - Actual frame-rate cost of the planned VR renderer and free-roam scene; no measurements exist. The simulator cannot answer Quest performance questions.
 - Whether the Windows OpenXR target starts cleanly under Meta XR Simulator with our chosen Vulkan/Dawn setup; not run yet.
+- Whether the setup builder Avalonia window opens and works on the owner's desktop; only build, core tests and `--verify-tools` were run (`P0.6`).
+- Which setup tools the builder must download for a full APK build (Wiicompiled translator inputs, LLVM, Android SDK/NDK) and their pinned SHA-256; not chosen yet.

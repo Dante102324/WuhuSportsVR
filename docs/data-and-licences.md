@@ -7,7 +7,7 @@
 | `SP2E01` extracted disc folder (`Wii Sports` + `Wii Sports Resort`) | Translation, game data, free-roam assets | validated in `P0.4`: wrapper folder whose `DATA/` child holds `sys/` (all five system files) and `files/`; header `SP2E01`, disc 0, version 0; hashes in `reports/20261229-p0.4-sp2e01-intake.md` | no (`.gitignore` covers `*.wbfs`, `extracted/`, `local/`; keep the folder outside the repo or under `local/`) |
 | vWii FaceLib / Mii export | Mii parts and Mii database for the games and free-roam avatars | placeholder `<VWII_FACELIB_DIR>`; not consumed yet. Own Miis need this or an in-app Mii maker; default/temporary Miis should be tried first so the Wii U is not a blocker for early PC work | no (`.gitignore` covers `RFL_*.dat`, `FFLResHigh.dat`, `*.mii`) |
 | System fonts | Original game text and fallback | planned: imported or free replacement IPL fonts | no (`.gitignore` covers font files) |
-| APK signing keystore | Reinstallable personal APK | placeholder `<KEYSTORE_PATH>`; builder not written | no (`.gitignore` covers keystores and keys) |
+| APK signing keystore | Reinstallable personal APK | placeholder `<KEYSTORE_PATH>`; builder skeleton (`P0.6`) validates a `.jks`/`.keystore` path outside the repo and writes `local/android/keystore.properties`; no APK signing yet | no (`.gitignore` covers keystores and keys) |
 
 No game data is in git. Every user builds from their own disc and should not share the APK, translated code or cooked assets.
 
@@ -15,7 +15,8 @@ No game data is in git. Every user builds from their own disc and should not sha
 
 - Project code: GPL-3.0; full text in `LICENSE` (downloaded from gnu.org).
 - Planned general dependencies are listed with status and licence notes in `THIRD-PARTY.md`. None are vendored yet.
-- No third-party code has been copied into `core/` or `tools/`.
+- No third-party code has been copied into `core/` or `tools/`. The setup builder (`setup/`) references Avalonia 11.3.24 and test packages from NuGet; licence notes are in `THIRD-PARTY.md`.
+- `setup/pins/tools.json` pins one tool download (`dtk` 1.9.1, Windows x64, Apache-2.0 OR MIT) with its release SHA-256; downloaded files go to the gitignored `.tools/setup/`.
 - WiiBrew's "Wiimote" page is the public reference for the HID report layout and pairing rules implemented in `core/`. No code was copied.
 
 ## Firmware and NUSDownloader (optional, not used yet)

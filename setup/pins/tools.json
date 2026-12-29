@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "tools": [
+    {
+      "id": "dtk",
+      "name": "dtk (decomp-toolkit)",
+      "version": "1.9.1",
+      "url": "https://github.com/encounter/decomp-toolkit/releases/download/v1.9.1/dtk-windows-x86_64.exe",
+      "sha256": "1782c628bbd13dc4ecd831ab33d96d5c818e7331942a89a7d344bfd148c78f6a",
+      "sizeBytes": 8708608,
+      "license": "Apache-2.0 OR MIT",
+      "role": "Binary analysis for SP2E01 executables"
+    }
+  ]
+}

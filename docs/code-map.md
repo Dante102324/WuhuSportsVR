@@ -24,7 +24,14 @@ Every tracked code module, script, test and workflow. No game runtime, Quest she
 | `tools/tests/__init__.py` | Marks the tool tests package. | support file |
 | `tools/tests/test_check_repo.py` | Checks that the current repo passes and that a missing-doc fixture fails. | passed in CI on Linux and Windows |
 | `tools/tests/test_validate_disc.py` | Synthetic extracted-folder tests: accepted/rejected IDs, magic, nested root, missing files, file input and CLI exit codes. | passed in CI run #6 on Linux and Windows |
-| `.github/workflows/ci.yml` | CI on `ubuntu-latest` and `windows-latest`: core CMake build and CTest, Python tool tests, repo check. No ROM. | Linux and Windows jobs passed (runs #4 and #6) |
+| `setup/WuhuSportsVR.Setup.sln` | Solution for the setup builder skeleton: `Setup.Core`, `Setup.App`, `Setup.Core.Tests` (all `net8.0`). | built and tested on the owner's Windows PC (`P0.6`) |
+| `setup/pins/tools.json` | Pinned setup tool downloads: id, name, version, https URL, SHA-256, size, licence, role. One entry (`dtk` 1.9.1, Windows x64). | verified by download on the owner's PC (`P0.6`) |
+| `setup/src/Setup.Core/PinManifest.cs` | Loads `tools.json`, validates schema version 1, unique ids, https URLs, 64-hex SHA-256, positive sizes. | unit tests passed (26 total) |
+| `setup/src/Setup.Core/ToolCache.cs` | Maps pins to `.tools/setup/<id>/<version>/<file>`, checks size/SHA-256, downloads to `.part`, deletes mismatches, reports Missing/Verified/Corrupt. | unit tests passed; real `dtk` download verified |
+| `setup/src/Setup.Core/KeystorePolicy.cs` | Validates keystore path/alias/passwords (outside repo, `.jks`/`.keystore`, no line breaks) and writes `keystore.properties` only to `local/android/`. | unit tests passed; no real keystore used |
+| `setup/src/Setup.App/Program.cs`, `App.axaml*`, `MainWindow.axaml*` | Avalonia 11.3.24 window shell: tool list, check/download buttons, keystore fields, log. Headless `--verify-tools` path. | builds; window not opened or viewed |
+| `setup/tests/Setup.Core.Tests/*.cs` | xUnit tests for manifest, cache, downloader and keystore rules. | 26/26 passed locally |
+| `.github/workflows/ci.yml` | CI on `ubuntu-latest` and `windows-latest`: core CMake build and CTest, Python tool tests, repo check; `setup` job on `windows-latest` with .NET 8. No ROM. | Linux/Windows jobs passed (runs #4 and #6); setup job not yet run in CI |
 | `reports/README.md` | Report naming and content rules. | documentation |
 
 ## Known
@@ -33,9 +40,12 @@ Every tracked code module, script, test and workflow. No game runtime, Quest she
 - `core/` has no third-party code and no platform or GPU dependency.
 - CI run #1 on commit `909fd32` passed on Linux (core build/CTest, tool tests, repo check).
 - CI run #4 on commit `caf1f7a` passed on both Linux and a GitHub-hosted `windows-latest` runner (MSVC core build/CTest, tool tests, repo check).
-- CI run #6 on commit `480082f` passed after the validator switch to extracted folders (42s).
+- CI run #6 on commit `480082f` passed after switching the validator to extracted folders (42s).
+- `setup/` was built and its 26 core tests passed on the owner's Windows PC with .NET SDK 8.0.428 (`P0.6`); the Avalonia window was not opened.
 
 ## Unknown
 
 - The core build on the owner's PC used MinGW-w64 GCC 16.2.0 with `-G "MinGW Makefiles"`; MSVC was not run locally (only on the GitHub-hosted runner).
 - The per-step CI logs were not opened; only the run summaries were seen.
+- The `setup` CI job has not run yet (added in `P0.6`).
+- The setup builder window has not been viewed or clicked; only build, core tests and `--verify-tools` were run.

@@ -33,6 +33,16 @@ Checks that required root/docs files exist, factual docs contain `## Known` and 
 
 `core/` builds `wuhu_core_tests`; CTest runs the same binary. Tests cover input frame wire round-trip and validation, report parsing and output helpers, pairing PIN reversal, Quest mapping modes, snap turn latching and room codes.
 
+## Setup builder skeleton (`setup/`)
+
+Windows x64 .NET 8 solution with an Avalonia 11.3.24 window (`Setup.App`), a UI-free library (`Setup.Core`) and xUnit tests. Commands are in the [README](../README.md#quick-start-no-rom-needed).
+
+- `setup/pins/tools.json` lists pinned downloads: id, name, version, https URL, SHA-256, size in bytes, licence and role. Schema version is 1. One entry exists: `dtk` 1.9.1 for Windows x64 from the `encounter/decomp-toolkit` v1.9.1 release (Apache-2.0 OR MIT).
+- `ToolCache` puts each download under `.tools/setup/<id>/<version>/<file>` (`.tools/` is gitignored), reports `Missing`, `Verified` or `Corrupt`, downloads to a `.part` file, checks size and SHA-256, deletes a mismatch and moves verified files into place.
+- `--verify-tools [--pins <path>] [--cache <dir>]` on the app runs the check and download without opening a window: exit 0 if every pin is `Verified`, 2 if any is `Corrupt`, 1 if the pins file cannot be loaded.
+- Keystore handling: the builder validates a `.jks`/`.keystore` path (must exist, non-empty, outside the repository), alias, store password and key password, rejects line breaks, and writes Android `keystore.properties` text only to `local/android/keystore.properties` (gitignored through `local/`). It does not create, read into, or sign with a keystore yet.
+- The Avalonia window has tool list, Check tools, Download missing tools, keystore fields and buttons, and a log box. The window has not been opened or viewed yet.
+
 ## Meta XR Simulator (planned PC dev loop)
 
 Not a repo tool and not set up yet. Meta's Windows download page describes Meta XR Simulator (version 210.0 when checked) as a lightweight OpenXR runtime that simulates Meta VR devices at the OpenXR API level. Meta's setup notes say native OpenXR desktop builds can run under it, with simulated head tracking and Quest Touch controller input from keyboard and mouse.
@@ -55,4 +65,7 @@ Not a repo tool and not set up yet. Meta's Windows download page describes Meta 
 - Whether window simulator input works with our OpenXR action bindings without extra configuration.
 - The owner's local Windows PC ran the safety net on 2026-12-29 with MinGW-w64 GCC 16.2.0 and CMake 4.5.2 (`-G "MinGW Makefiles"`); no MSVC is installed there.
 - `tools/validate_disc.py` accepted the owner's real extracted `SP2E01` folder (`DATA/sys/boot.bin`, all layout items present); see `reports/20261229-p0.4-sp2e01-intake.md`.
-- Setup builder, Android build scripts and device commands do not exist yet.
+- Only the setup builder skeleton exists (`P0.6`): pinned downloads, SHA-256 cache and keystore checks. Android build scripts, APK signing and device commands do not exist yet.
+- `--verify-tools` downloaded and verified the pinned `dtk` 1.9.1 on the owner's PC (SHA-256 matched the pin; second run used the cache).
+- The setup builder window has not been opened or viewed.
+- No APK build commands exist yet; the setup builder does not yet download .NET, LLVM or Android SDK/NDK.
