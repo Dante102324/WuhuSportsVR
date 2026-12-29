@@ -10,7 +10,7 @@ This file is authoritative for where the project stands. Read it before any work
 
 ## Verification status
 
-GitHub Actions workflow `ci` runs on `ubuntu-latest` and `windows-latest`. Run #4 on commit `caf1f7a` completed with status Success (46s): Linux core build/CTest and tool checks, plus a `windows` job that passed the core build/CTest (MSVC), Python tool tests and repo check. Per-step logs were not opened; the result is from the run summary. Details: [reports/20261228-p0.4-windows-safety-net.md](../reports/20261228-p0.4-windows-safety-net.md). Still unverified: the owner's own PC, and any real extracted `SP2E01` folder.
+GitHub Actions workflow `ci` runs on `ubuntu-latest` and `windows-latest`. Run #4 on commit `caf1f7a` completed with status Success (46s): Linux core build/CTest and tool checks, plus a `windows` job that passed the core build/CTest (MSVC), Python tool tests and repo check. Per-step logs were not opened; the result is from the run summary. Details: [reports/20261228-p0.4-windows-safety-net.md](../reports/20261228-p0.4-windows-safety-net.md). Still unverified: the owner's own PC, and any real extracted `SP2E01` folder. Run #6 on commit `480082f` also passed (42s) with the updated extracted-folder validator tests; details in [reports/20261229-p0.4-folder-validator.md](../reports/20261229-p0.4-folder-validator.md).
 
 ## In progress
 
