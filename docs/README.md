@@ -13,7 +13,7 @@ State only what you can show. Mark guesses `Guess:` and unknowns `Unknown:` with
 | `core/` Quest controller mapping or conventions | [architecture.md](architecture.md), [formats.md](formats.md), [code-map.md](code-map.md) |
 | `core/` comfort turning | [architecture.md](architecture.md), [code-map.md](code-map.md) |
 | `core/` room code or protocol constants | [formats.md](formats.md), [architecture.md](architecture.md), [code-map.md](code-map.md) |
-| `tools/validate_disc.py` or supported disc formats | [tools.md](tools.md), [data-and-licences.md](data-and-licences.md), [code-map.md](code-map.md) |
+| `tools/validate_disc.py` or the extracted folder layout it expects | [tools.md](tools.md), [data-and-licences.md](data-and-licences.md), [code-map.md](code-map.md) |
 | `tools/check_repo.py`, tool tests, `.github/workflows/ci.yml` | [tools.md](tools.md), [code-map.md](code-map.md); [README.md](../README.md) quick start if commands change |
 | `.gitignore` or what stays out of git | [AGENTS.md](../AGENTS.md) rule 5 |
 | `THIRD-PARTY.md` or dependency pins | [data-and-licences.md](data-and-licences.md), [clean-room.md](clean-room.md) |

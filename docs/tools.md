@@ -4,17 +4,18 @@ Setup and test commands are in [README.md](../README.md#quick-start-no-rom-neede
 
 ## `tools/validate_disc.py`
 
-Raw ISO header validator and hasher for the owner's combo disc.
+Extracted disc folder validator and system-file hasher for the owner's `SP2E01` dump.
 
 ```text
-python tools/validate_disc.py <image> [--json] [--skip-hash]
+python tools/validate_disc.py <folder> [--json] [--skip-hash]
 ```
 
-- Checks the first `0x20` bytes: game ID at `0x00`-`0x05`, disc number at `0x06`, revision at `0x07`, Wii magic `5d 1c 9e a3` at `0x18`-`0x1b`.
-- Accepted only when game ID is exactly `SP2E01` and the magic matches.
-- Prints size and SHA-256 of the whole file unless `--skip-hash` is given.
-- Exit code `0` = accepted, `2` = read but rejected, `1` = input error.
-- Does not extract files, find game executables, or read RVZ/WBFS/GCZ containers. A compressed image will fail the raw ISO magic check.
+- Accepts an extracted disc folder in the Dolphin/wit FST layout: `sys/boot.bin`, `sys/main.dol`, `sys/fst.bin`, `sys/bi2.bin`, `sys/apploader.img` and `files/`. It also accepts a wrapper folder with exactly one immediate child that contains `sys/boot.bin`.
+- Reads the first `0x20` bytes of `sys/boot.bin`: game ID at `0x00`-`0x05`, disc number at `0x06`, revision at `0x07`, Wii magic `5d 1c 9e a3` at `0x18`-`0x1b`.
+- Accepted when game ID is exactly `SP2E01` and the magic matches. It also reports present/missing layout items separately, so a missing `sys/main.dol` is visible even if the header passes.
+- Hashes existing files among `sys/boot.bin`, `sys/main.dol`, `sys/fst.bin`, `sys/bi2.bin` and `sys/apploader.img` unless `--skip-hash` is given.
+- Exit code `0` = accepted, `2` = read but rejected, `1` = input error (not a folder, no `sys/boot.bin`, unreadable).
+- Does not read game files under `files/`, does not unpack archives, and does not read `.wbfs`, `.iso`, `.rvz` or other image/container files. The dump must already be extracted.
 
 ## `tools/check_repo.py`
 
@@ -26,7 +27,7 @@ Checks that required root/docs files exist, factual docs contain `## Known` and 
 
 ## Python tool tests
 
-`tools/tests/` contains `unittest` cases for the two tools. They use synthetic data and need no ROM. CI runs them from the repository root.
+`tools/tests/` contains `unittest` cases for the two tools. They use synthetic data and extracted-folder fixtures, and need no ROM. CI runs them from the repository root.
 
 ## Core tests
 
@@ -53,5 +54,5 @@ Not a repo tool and not set up yet. Meta's Windows download page describes Meta 
 - Exact install path, runtime activation method and OpenXR startup flags on the owner's PC.
 - Whether window simulator input works with our OpenXR action bindings without extra configuration.
 - The owner's local Windows PC has not run the safety net yet (CI's Windows job uses GitHub's runner).
-- No tool has been run against a real `SP2E01` image yet.
+- No tool has been run against a real extracted `SP2E01` folder yet; the folder layout of the owner's WBFS extraction is unconfirmed.
 - Setup builder, Android build scripts and device commands do not exist yet.

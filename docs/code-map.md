@@ -20,16 +20,16 @@ Every tracked code module, script, test and workflow. No game runtime, Quest she
 | `core/tests/core_tests.cpp` | Unit tests for frame round-trip/checksum/validation, report parsing, LED/report/pairing helpers, Quest mapping, snap turn and room codes. | passed in CI on Linux and Windows (run #4) |
 | `tools/__init__.py` | Marks `tools` as a Python package for tests. | support file |
 | `tools/check_repo.py` | Verifies required files, required doc sections, roadmap closing line and absence of artefact-like files. | passed in CI on Linux and Windows |
-| `tools/validate_disc.py` | Reads a raw Wii ISO header, checks `SP2E01` and Wii magic, optionally SHA-256 hashes the file, prints text or JSON. No extraction. | tested with synthetic headers in CI on Linux and Windows; not run on a real disc |
+| `tools/validate_disc.py` | Validates an extracted `SP2E01` disc folder (root or one nested folder): reads `sys/boot.bin` header, checks ID/magic, reports layout items and hashes system files. No image or archive parsing. | updated for extracted folders; tests updated, CI result pending |
 | `tools/tests/__init__.py` | Marks the tool tests package. | support file |
 | `tools/tests/test_check_repo.py` | Checks that the current repo passes and that a missing-doc fixture fails. | passed in CI on Linux and Windows |
-| `tools/tests/test_validate_disc.py` | Synthetic-header tests for accepted/rejected IDs, magic and truncation. | passed in CI on Linux and Windows |
+| `tools/tests/test_validate_disc.py` | Synthetic extracted-folder tests: accepted/rejected IDs, magic, nested root, missing files, file input and CLI exit codes. | updated for extracted folders; CI result pending |
 | `.github/workflows/ci.yml` | CI on `ubuntu-latest` and `windows-latest`: core CMake build and CTest, Python tool tests, repo check. No ROM. | Linux and Windows jobs passed (run #4) |
 | `reports/README.md` | Report naming and content rules. | documentation |
 
 ## Known
 
-- This table covers all code files in the repository. `reports/20261228-p0.3-ci-foundation.md` is not code.
+- This table covers all code files in the repository. Files under `reports/` are documentation, not code.
 - `core/` has no third-party code and no platform or GPU dependency.
 - CI run #1 on commit `909fd32` passed on Linux (core build/CTest, tool tests, repo check).
 - CI run #4 on commit `caf1f7a` passed on both Linux and a GitHub-hosted `windows-latest` runner (MSVC core build/CTest, tool tests, repo check).

@@ -6,7 +6,7 @@ Paste the block below into a new agent session (Freebuff, Antigravity, or a new 
 You are picking up Wuhu Sports VR, a clean-room standalone Meta Quest 3S recomp of Wii Sports and Wii Sports Resort from the owner's own US combo disc (SP2E01).
 
 Repo on this Windows PC: <PC_REPO_PATH>
-Disc image: <SP2E01_IMAGE>
+Extracted disc folder (SP2E01 WBFS dump unpacked; contains sys/boot.bin): <SP2E01_FOLDER>
 vWii FaceLib/Mii export: <VWII_FACELIB_DIR>
 APK signing keystore (not needed for the first task): <KEYSTORE_PATH>
 
@@ -24,13 +24,13 @@ Setup and safety net (run from the repo root; README has the same commands):
   cmake --build build/core
   ctest --test-dir build/core --output-on-failure
 
-Where things stand: only the foundation exists. docs/state.md is authoritative. GitHub CI now passes on both Linux and Windows (run #4), but the safety net has not been run on this PC and no real `SP2E01` image has been validated. There is no Quest app, runtime, game profile, free roam, online or setup builder yet. The owner has no Quest or Wii U until 4 January, but the first task needs neither. A Windows OpenXR build can later run under Meta XR Simulator on this PC for functional VR tests without the headset; performance, Android Bluetooth and final checks still need the Quest.
+Where things stand: only the foundation exists. docs/state.md is authoritative. GitHub CI now passes on both Linux and Windows (run #4), but the safety net has not been run on this PC and no real `SP2E01` folder has been validated. The owner's input is a `.wbfs` dump already extracted into a folder, not an image file. There is no Quest app, runtime, game profile, free roam, online or setup builder yet. The owner has no Quest or Wii U until 4 January, but the first task needs neither. A Windows OpenXR build can later run under Meta XR Simulator on this PC for functional VR tests without the headset; performance, Android Bluetooth and final checks still need the Quest.
 
 Your exact first task is P0.4 in docs/roadmap.md (currently in progress: the Windows CI safety-net job exists; disc intake is still open):
 1. git pull --ff-only.
 2. Run the safety net above on the unmodified tree. Record exact commands and results. If a dependency is missing, install it on this PC and say what you installed.
-3. Run: python tools/validate_disc.py "<SP2E01_IMAGE>" --json
-   If the image is not a raw ISO or is rejected, report the actual output and do not edit the validator to force a pass.
+3. Run: python tools/validate_disc.py "<SP2E01_FOLDER>" --json
+   If the folder is rejected, missing sys/boot.bin, or its layout is not what the validator expects, report the actual output and do not edit the validator to force a pass.
 4. Write reports/YYYYMMDD-p0.4-sp2e01-intake.md with: git commit, commands run, test results, validator JSON, SHA-256, anything that failed or was skipped, and what is still unknown. Do not include ROM data or full private paths.
 5. Confirm the placeholders above in AGENTS.md and docs/handoff-prompt.md if the owner gives the real paths; never commit the disc, vWii files, keystores or local paths the owner has not chosen to record.
 6. Update docs/state.md, docs/roadmap.md (mark P0.4 done) and docs/reports.md.

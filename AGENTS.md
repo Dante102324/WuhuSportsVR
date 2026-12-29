@@ -22,7 +22,7 @@ Wuhu Sports VR is a clean-room, standalone Meta Quest 3S app that recompiles Wii
 ```text
 AGENTS.md, CLAUDE.md, README.md, LICENSE, THIRD-PARTY.md   entry points, rules, licence, dependency record
 core/        original C++20 library and tests (input, comfort, room codes)
-tools/       Python repo checks, raw disc header validator, tests
+tools/       Python repo checks, extracted disc folder validator, tests
 docs/        state, roadmap, architecture, formats, code map, tools, data, clean-room rules, reports, handoff
 reports/     curated text verification reports (no raw logs or binaries)
 .github/     CI workflow for core tests, tool tests and repo check
@@ -35,7 +35,7 @@ The repo does not know these paths yet. They are deliberate placeholders; the ow
 | What | Path |
 | --- | --- |
 | Repo clone on the Windows PC | `<PC_REPO_PATH>` |
-| US combo disc image (`SP2E01`, raw ISO for the current validator) | `<SP2E01_IMAGE>` |
+| Extracted US combo disc folder (`SP2E01`, from the owner's `.wbfs`, with `sys/boot.bin` and `files/`; keep outside the repo or under `local/`) | `<SP2E01_FOLDER>` |
 | vWii FaceLib / Mii export | `<VWII_FACELIB_DIR>` |
 | APK signing keystore (once the builder exists) | `<KEYSTORE_PATH>` |
 

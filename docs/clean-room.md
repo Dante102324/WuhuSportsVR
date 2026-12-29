@@ -7,7 +7,7 @@ The owner wants Wuhu Sports VR built from the ground up, not copied from other p
 - General Wii decompilation/recompilation infrastructure and generic libraries: Wiicompiled's translator and generic Wii runtime, aurora, Dawn, SDL3, OpenXR, Jolt Physics, meshoptimizer, libdatachannel/libjuice and similar. Record each in `THIRD-PARTY.md` with its licence, pin and role.
 - General Wii tooling for analysis, extraction and builds: DolphinTool, dtk, compilers, SDKs. Verify licences before linking or vendoring.
 - Public hardware and protocol documentation, including WiiBrew's Wiimote page. Facts learned from documentation are fine; copied code is not.
-- The owner's own disc image and console data at setup time. Nothing from them is committed except facts such as hashes.
+- The owner's own extracted disc folder and console data at setup time. Nothing from them is committed except facts such as hashes.
 
 ## Not allowed as a source
 

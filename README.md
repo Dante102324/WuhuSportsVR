@@ -30,10 +30,10 @@ ctest --test-dir build/core --output-on-failure
 
 On Windows, use `python` instead of `python3` where needed. CI runs the same checks in `.github/workflows/ci.yml`.
 
-To inspect a raw disc image (header check and SHA-256; no extraction yet):
+To inspect your extracted disc folder (`SP2E01` WBFS dump unpacked into the Dolphin/wit FST layout with `sys/boot.bin` and `files/`; header, layout and system-file SHA-256; no archive parsing):
 
 ```sh
-python3 tools/validate_disc.py "<SP2E01_IMAGE>" --json
+python3 tools/validate_disc.py "<SP2E01_FOLDER>" --json
 ```
 
 ## Layout

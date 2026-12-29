@@ -26,7 +26,7 @@ Wiimote helpers also build LED/rumble and data-reporting output reports, and com
 
 - **OpenXR targets**: one OpenXR/Vulkan rendering and input layer with two platform targets: a Windows x64 development build for Meta XR Simulator and an Android arm64 Quest build. The Quest app adds a Kotlin launcher and loads one native game library per profile in a fresh process. The PC target is for functional checks with simulated head and Touch input; it does not reproduce Quest performance, foveation, thermals, Android Bluetooth or the Quest OS.
 - **Generic runtime**: pinned Wiicompiled translator/runtime plus aurora/Dawn, adapted for Quest. No game-specific hooks yet.
-- **Game profiles**: our own SP2E01 validation, extraction, analysis, function maps, scene/object hooks and first-person camera rigs. `docs/roadmap.md` orders this work.
+- **Game profiles**: our own `SP2E01` extracted-folder validation and analysis, function maps, scene/object hooks and first-person camera rigs. `docs/roadmap.md` orders this work.
 - **VR and resolution**: OpenXR at 1832x1920 per eye, 72 Hz default, multiview stereo, dynamic internal scale with EASU/RCAS upscaling, foveation, frame interpolation and high-resolution panels.
 - **Free roam**: native C++ Wuhu Island mode with setup-time asset cooking, Jolt Physics, own Mii renderer, venue markers that launch recompiled sports.
 - **Online**: our own protocol (libdatachannel/libjuice), Go room service, 60 Hz input lockstep for sports, host-authoritative shared free roam first, headless room servers later.
