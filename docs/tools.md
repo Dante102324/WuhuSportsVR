@@ -53,6 +53,6 @@ Not a repo tool and not set up yet. Meta's Windows download page describes Meta 
 
 - Exact install path, runtime activation method and OpenXR startup flags on the owner's PC.
 - Whether window simulator input works with our OpenXR action bindings without extra configuration.
-- The owner's local Windows PC has not run the safety net yet (CI's Windows job uses GitHub's runner).
-- No tool has been run against a real extracted `SP2E01` folder yet; the folder layout of the owner's WBFS extraction is unconfirmed.
+- The owner's local Windows PC ran the safety net on 2026-12-29 with MinGW-w64 GCC 16.2.0 and CMake 4.5.2 (`-G "MinGW Makefiles"`); no MSVC is installed there.
+- `tools/validate_disc.py` accepted the owner's real extracted `SP2E01` folder (`DATA/sys/boot.bin`, all layout items present); see `reports/20261229-p0.4-sp2e01-intake.md`.
 - Setup builder, Android build scripts and device commands do not exist yet.

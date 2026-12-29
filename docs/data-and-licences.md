@@ -4,7 +4,7 @@
 
 | Input | Used for | Status | Committed? |
 | --- | --- | --- | --- |
-| `SP2E01` extracted disc folder (`Wii Sports` + `Wii Sports Resort`) | Translation, game data, free-roam assets | placeholder `<SP2E01_FOLDER>`; not yet seen by the tools. Owner confirmed a `.wbfs` dump extracted into a folder; expected Dolphin/wit FST layout with `sys/boot.bin`, `sys/main.dol` and `files/` | no (`.gitignore` covers `*.wbfs`, `extracted/`, `local/`; keep the folder outside the repo or under `local/`) |
+| `SP2E01` extracted disc folder (`Wii Sports` + `Wii Sports Resort`) | Translation, game data, free-roam assets | validated in `P0.4`: wrapper folder whose `DATA/` child holds `sys/` (all five system files) and `files/`; header `SP2E01`, disc 0, version 0; hashes in `reports/20261229-p0.4-sp2e01-intake.md` | no (`.gitignore` covers `*.wbfs`, `extracted/`, `local/`; keep the folder outside the repo or under `local/`) |
 | vWii FaceLib / Mii export | Mii parts and Mii database for the games and free-roam avatars | placeholder `<VWII_FACELIB_DIR>`; not consumed yet. Own Miis need this or an in-app Mii maker; default/temporary Miis should be tried first so the Wii U is not a blocker for early PC work | no (`.gitignore` covers `RFL_*.dat`, `FFLResHigh.dat`, `*.mii`) |
 | System fonts | Original game text and fallback | planned: imported or free replacement IPL fonts | no (`.gitignore` covers font files) |
 | APK signing keystore | Reinstallable personal APK | placeholder `<KEYSTORE_PATH>`; builder not written | no (`.gitignore` covers keystores and keys) |
@@ -30,12 +30,12 @@ No firmware or console system files are in the repo. The intended order is to ta
 ## Known
 
 - The validator checks only `sys/boot.bin` header fields and hashes existing files among `sys/boot.bin`, `sys/main.dol`, `sys/fst.bin`, `sys/bi2.bin` and `sys/apploader.img`; it does not read `files/` and cannot prove the dump is complete or undamaged.
-- The owner's dump is a `.wbfs` already extracted into a folder (seen in the owner's message in this chat). Its actual folder layout and hashes are not recorded yet.
+- The owner's dump is a `.wbfs` already extracted into a folder. `tools/validate_disc.py` accepted it and hashed its system files; layout and hashes are in `reports/20261229-p0.4-sp2e01-intake.md`. `DATA/files` (about 982 MB on disk) was not read.
 - `RFL_DB.dat` holds Mii entries plus a CRC-16; the format is documented on WiiBrew, but no parser exists in this repo yet.
 
 ## Unknown
 
-- Exact layout of the owner's extracted folder (whether `sys/boot.bin` is at its root or one level down) and the SHA-256 of its system files.
+- Whether `DATA/files` is complete or undamaged, and the layout of the two game executables; to check in `P1.1`.
 - Whether the extracted `SP2E01` folder contains `RFLRes01.arc` / `RFL_Res.dat`, and whether an empty or generated `RFL_DB.dat` is enough to boot with temporary Miis.
 - Where the vWii FaceLib files will be exported from and their filenames.
 - Whether NUSDownloader works on the owner's PC today (CDN availability, .NET runtime) and whether any system file beyond free fonts is actually needed.

@@ -30,12 +30,12 @@ reports/     curated text verification reports (no raw logs or binaries)
 
 ## On my PC
 
-The repo does not know these paths yet. They are deliberate placeholders; the owner fills them in once.
+Filled in by the owner or a PC agent. Unfilled entries stay as placeholders; ask the owner on the PC.
 
 | What | Path |
 | --- | --- |
-| Repo clone on the Windows PC | `<PC_REPO_PATH>` |
-| Extracted US combo disc folder (`SP2E01`, from the owner's `.wbfs`, with `sys/boot.bin` and `files/`; keep outside the repo or under `local/`) | `<SP2E01_FOLDER>` |
+| Repo clone on the Windows PC | `C:\Users\dante\.config\freebuff-desktop\local-projects\359f6e86-9478-476c-a0c0-a41792a96ee7\.repo` (Freebuff workspace clone; the owner can move it) |
+| Extracted US combo disc folder (`SP2E01`, from the owner's `.wbfs`; wrapper folder whose `DATA/` child holds `sys/boot.bin` and `files/`; keep outside the repo or under `local/`) | `C:\users\dante\ExtractedROM` |
 | vWii FaceLib / Mii export | `<VWII_FACELIB_DIR>` |
 | APK signing keystore (once the builder exists) | `<KEYSTORE_PATH>` |
 

@@ -28,7 +28,7 @@ cmake --build build/core
 ctest --test-dir build/core --output-on-failure
 ```
 
-On Windows, use `python` instead of `python3` where needed. CI runs the same checks in `.github/workflows/ci.yml`.
+On Windows, use `python` instead of `python3` where needed. If no MSVC toolchain is installed, install MinGW-w64 and pass `-G "MinGW Makefiles"` to the CMake configure command. CI runs the same checks in `.github/workflows/ci.yml`.
 
 To inspect your extracted disc folder (`SP2E01` WBFS dump unpacked into the Dolphin/wit FST layout with `sys/boot.bin` and `files/`; header, layout and system-file SHA-256; no archive parsing):
 

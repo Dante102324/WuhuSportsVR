@@ -20,7 +20,7 @@ Every tracked code module, script, test and workflow. No game runtime, Quest she
 | `core/tests/core_tests.cpp` | Unit tests for frame round-trip/checksum/validation, report parsing, LED/report/pairing helpers, Quest mapping, snap turn and room codes. | passed in CI on Linux and Windows (run #4) |
 | `tools/__init__.py` | Marks `tools` as a Python package for tests. | support file |
 | `tools/check_repo.py` | Verifies required files, required doc sections, roadmap closing line and absence of artefact-like files. | passed in CI on Linux and Windows |
-| `tools/validate_disc.py` | Validates an extracted `SP2E01` disc folder (root or one nested folder): reads `sys/boot.bin` header, checks ID/magic, reports layout items and hashes system files. No image or archive parsing. | passed in CI run #6 on Linux and Windows with synthetic folder fixtures; not run on a real folder |
+| `tools/validate_disc.py` | Validates an extracted `SP2E01` disc folder (root or one nested folder): reads `sys/boot.bin` header, checks ID/magic, reports layout items and hashes system files. No image or archive parsing. | passed in CI run #6 and on the owner's Windows PC; accepted the real extracted `SP2E01` folder (`P0.4` report) |
 | `tools/tests/__init__.py` | Marks the tool tests package. | support file |
 | `tools/tests/test_check_repo.py` | Checks that the current repo passes and that a missing-doc fixture fails. | passed in CI on Linux and Windows |
 | `tools/tests/test_validate_disc.py` | Synthetic extracted-folder tests: accepted/rejected IDs, magic, nested root, missing files, file input and CLI exit codes. | passed in CI run #6 on Linux and Windows |
@@ -37,5 +37,5 @@ Every tracked code module, script, test and workflow. No game runtime, Quest she
 
 ## Unknown
 
-- The owner's own Windows PC has not run the safety net; only the GitHub-hosted Windows runner has.
+- The core build on the owner's PC used MinGW-w64 GCC 16.2.0 with `-G "MinGW Makefiles"`; MSVC was not run locally (only on the GitHub-hosted runner).
 - The per-step CI logs were not opened; only the run summaries were seen.
