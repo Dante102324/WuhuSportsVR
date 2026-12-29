@@ -2,31 +2,44 @@
 
 This file tracks code and tools that are not original to Wuhu Sports VR. The project's own code is GPL-3.0 (see `LICENSE`).
 
+Pins were recorded in task `P0.5` on 2026-12-29 from the GitHub REST API (default branch head commit on that date, licence read from the repository licence file). Source and dates: [reports/20261229-p0.5-infrastructure-pins.md](reports/20261229-p0.5-infrastructure-pins.md).
+
 ## Vendored or linked code
 
-None yet. General infrastructure is allowed by the clean-room rules, but nothing has been vendored into this repository.
+None vendored or linked yet. General infrastructure is allowed by the clean-room rules. "Planned" means recorded as a source and pin only; no code is in this repository.
 
-| Component | Role | Licence (verify before vendoring) | Pin | Status |
-| --- | --- | --- | --- | --- |
-| Wiicompiled translator and generic runtime | PowerPC-to-C++ translation and generic Wii HLE | GPL-3.0 | none | planned |
-| aurora | GX compatibility layer | MIT | none | planned |
-| Dawn | WebGPU/Vulkan implementation used by aurora | BSD-3-Clause | none | planned |
-| SDL3 | Window, input and platform layer | zlib | none | planned |
-| OpenXR loader | OpenXR API loader | Apache-2.0 | none | planned |
-| Jolt Physics | Free-roam collision and vehicles | MIT | none | planned |
-| meshoptimizer | LODs and mesh processing | MIT | none | planned |
-| libdatachannel / libjuice | Online transport (ICE, DTLS, data channels) | MPL-2.0 (verify) | none | planned |
+| Component | Repository | Role | Licence (confirmed) | Pin | Status |
+| --- | --- | --- | --- | --- | --- |
+| Wiicompiled translator and generic runtime | `patchzyy/Wiicompiled` | PowerPC-to-C++ translation and generic Wii HLE (translator and runtime only; no game project files) | GPL-3.0 | `09784341e119436a501bdd08ddb35d6f2c1e825e` (2026-12-29) | planned |
+| aurora | `patchzyy/aurora-wiicompiled` (Wiicompiled's `aurora-main` submodule, fork of `encounter/aurora`) | GX compatibility layer used by Wiicompiled | MIT | `d07b6c45a512601c0aab5712a08e4abbff10d8fb` (2026-12-29) | planned |
+| aurora (upstream reference) | `encounter/aurora` | Upstream of the fork | MIT | `f77492f74b0a81895511220bafa6bdc7e8bb9734` (2026-11-05) | reference |
+| Dawn | `google/dawn` | WebGPU/Vulkan implementation used by aurora | BSD-3-Clause | `e27bc90592786ed47deb01b997824b86bfdf9c78` (2026-12-29) | planned |
+| SDL3 | `libsdl-org/SDL` | Window, input and platform layer | zlib | `a7cbb592391756d3e698b8600ba61ff068d489a0` (2026-12-29, `main`) | planned |
+| OpenXR loader | `KhronosGroup/OpenXR-SDK` | OpenXR API loader | Apache-2.0 | `955db1688a7e783c24a3a6bf48f9ebef203715b9` (OpenXR SDK 1.1.67, 2026-12-28) | planned |
+| Jolt Physics | `jrouwe/JoltPhysics` | Free-roam collision and vehicles | MIT | `89f6709ac5f0b6fdcde58a0adab966ca74ed3fda` (2026-12-29) | planned |
+| meshoptimizer | `zeux/meshoptimizer` | LODs and mesh processing | MIT | `f2b5da2c1fbc763a63f273c0f26fcf7e99e974ce` (2026-12-29) | planned |
+| libdatachannel | `paullouisageneau/libdatachannel` | Online transport (ICE, DTLS, data channels) | MPL-2.0 | `93d430e7a84e552de55c8d39a3a4ce74e11b017c` (2026-12-29) | planned |
+| libjuice | `paullouisageneau/libjuice` | ICE transport used by libdatachannel | MPL-2.0 | `9e07c2bfbcb09229240f784f9f84c47e2526f6ff` (2026-12-25) | planned |
 
-Exact licences marked "verify" must be checked against the pinned source before the component is added or linked.
+Notes:
+
+- Wiicompiled's own `THIRD-PARTY-NOTICES.md` lists transitive components it uses: Dolphin data files and Riivolution port (GPL-2.0-or-later), pugixml (MIT), Crypto++ 8.9.0 (Boost Software License 1.0), toml11 4.4.0 (MIT), YamlDotNet (MIT), libco (ISC), Mbed TLS 3.6.7 (Apache-2.0 or GPL-2.0-or-later), DirectXShaderCompiler (NCSA), libusb (LGPL-2.1-or-later, linked into SDL on Windows), Abseil (Apache-2.0), Dear ImGui (MIT), {fmt} (MIT), xxHash (BSD-2-Clause), zlib (zlib), libpng (PNG Reference Library License v2), FreeType 2.14.3 (FreeType License), Zstandard 1.5.7 (BSD-3-Clause), SQLite (public domain), Tracy (BSD-3-Clause), C++/WinRT (MIT), nodtool (MIT or Apache-2.0), magic_enum (MIT, in aurora), libogc-derived SRAM structures (zlib-style, in aurora). Which of these are needed on Android is `Unknown`; confirm when linking.
+- Wiicompiled builds with a fetched prebuilt Dawn `v20260603.191052` and SDL 3.4.4. Whether the pinned Dawn and SDL commits work with the pinned aurora fork is `Unknown`; check in `P0.7`.
+- MPL-2.0 (libdatachannel, libjuice) is compatible with GPL-3.0 through its secondary-licence clause; the MPL files stay under MPL-2.0.
 
 ## Build and analysis tools
 
-These are planned as setup-time tools and are not bundled unless stated:
+These are setup-time tools and are not bundled unless stated:
 
-- DolphinTool (Dolphin Emulator project) for disc extraction; GPL-2.0-or-later (verify).
-- dtk (decomp-toolkit) for binary analysis; licence to verify before use.
+| Tool | Repository | Licence (confirmed) | Pin | Status |
+| --- | --- | --- | --- | --- |
+| DolphinTool (Dolphin Emulator project), disc extraction | `dolphin-emu/dolphin` | GPL-2.0-or-later (`COPYING`) | `eb282819b2cf1a1fe8dcfa58a36354a777b3c0d0` (2026-12-29) | planned |
+| dtk (decomp-toolkit), binary analysis | `encounter/decomp-toolkit` | Apache-2.0 and MIT (`LICENSE-APACHE`, `LICENSE-MIT`) | `3eb731496df4166bd26a0fe7979645f9262757ba` (version 1.9.1, 2026-11-15) | planned |
+| NUSDownloader (WiiDatabase mod), optional system-title fallback; not yet used | `WiiDatabase/nusdownloader` | GPL-3.0 (`LICENSE`) | `8a12a538cef7c9d4fb2f0d9bf8c43522877a056a` (2022-03-23) | planned; downloaded system content is the owner's responsibility and stays out of git |
+
+Other platform tools, not pinned as sources:
+
 - Meta XR Simulator (Meta) for no-headset OpenXR functional testing on Windows; proprietary Meta tool, not redistributed. Windows version 210.0 was listed on Meta's download page when checked.
-- NUSDownloader (WB3000 / WiiDatabase mod) as an optional Wii system-title download/decrypt fallback; open-source GPL-3.0 (verify), not yet used. Downloaded system content is the owner's responsibility and stays out of git.
 - .NET 8 SDK for the Wiicompiled translator and planned setup builder.
 - Android SDK/NDK and JDK for building the Quest app.
 - CMake, Ninja or Make, and a C++20 compiler.

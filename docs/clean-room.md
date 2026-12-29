@@ -25,9 +25,9 @@ The owner wants Wuhu Sports VR built from the ground up, not copied from other p
 ## Known
 
 - `core/` is original code. The Wiimote report bit layout, report IDs, LED/rumble report bytes and pairing PIN reversal follow WiiBrew's public "Wiimote" page.
-- No third-party source code is currently vendored.
+- No third-party source code is currently vendored. Pins and confirmed licences are in `THIRD-PARTY.md` (`P0.5`).
 
 ## Unknown
 
-- Exact licence of dtk and libjuice before pinning: see `THIRD-PARTY.md` rows marked "verify".
-- Whether the Wiicompiled runtime needs patching for our Quest layer; decided when `P0.5` starts.
+- Whether the Wiicompiled runtime needs patches for our Quest/OpenXR layer; decide when the runtime is first built (`P0.7`).
+- Whether the pinned aurora fork builds against the pinned Dawn commit; check in `P0.7`.
