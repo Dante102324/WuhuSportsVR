@@ -19,7 +19,7 @@ GitHub Actions workflow `ci` runs on `ubuntu-latest` and `windows-latest`, plus 
 
 ## In progress
 
-- Nothing in progress. `P0.8` stays blocked on Quest access. Next PC-only work: `P1.2` PC-side build of the pinned generic runtime (Wiicompiled) and aurora/Dawn, done only as far as it can be checked without the Quest.
+- `P1.2` PC-side portion done on 2026-12-30: both game profiles translated (2,388 / 2,583 functions) and linked as `WiiCompiled.exe` (sports + resort) with the pinned Wiicompiled runtime, aurora and Dawn. Both boot the runtime and load all data sections, then stop at `InvokeIndirectCpu: target 0x8023E53C not translated` (same address in both; not in dtk maps). Mii resources: no `RFLRes01.arc`/`RFL_Res.dat` on disc; both DOLs use `/shared2/menu/FaceLib/` (system paths). On-device boot, saves and vWii Miis still wait for the Quest/Wii U. Report: `reports/20261230-p1.2-pc-side-runtime-build.md`. `P0.8` stays blocked on Quest access; next PC-only work is resolving the `0x8023E53C` indirect target or P1.3 Touch input in the simulator. `P0.8` comes before `P2.1`.
 
 ## Availability
 
