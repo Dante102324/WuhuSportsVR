@@ -84,11 +84,11 @@ Installed on the owner's PC in `P0.7`: Meta XR Simulator 210.0, downloaded from 
 - `tools/validate_disc.py` accepted the owner's real extracted `SP2E01` folder (`DATA/sys/boot.bin`, all layout items present); see `reports/20261229-p0.4-sp2e01-intake.md`.
 - Setup builder (`P0.6`): pinned downloads, SHA-256 cache and keystore checks; `--verify-tools` downloaded and verified the pinned `dtk` 1.9.1 on the owner's PC. The window has not been opened or viewed.
 - `app/` built with MinGW (`wuhu_hello_vr.exe`, also from a fresh FetchContent checkout of OpenXR-SDK) and with NDK 30 (APK built, aligned, v3 debug-signed). The Windows target ran 120 frames under Meta XR Simulator 210.0 with D3D11 and valid Touch grip poses; see `reports/20261230-p0.7-openxr-hello-vr.md`.
+- GitHub Actions run #12 on commit `4931a6b` (`P0.7`) passed all five jobs: `core`, `tools`, `windows`, `setup` and the new `vr` job (MSVC build of `app/` and `wuhu_hello_vr.exe --help`); step logs were not opened.
 
 ## Unknown
 
 - Whether the Quest shell APK starts on a Quest 3S; it was not installed or run. No Android emulator or device commands exist or were tested.
-- Whether the `vr` CI job (MSVC) passes; it was added in `P0.7` and not yet run.
 - Whether the Touch trigger float reads correctly in the simulator and whether the simulator's rendered stereo image matches the cleared eye colors; not checked (the app log was the only check).
 - System-wide simulator activation (registry `ActiveRuntime`) and the `activate_simulator.ps1` script were not used; whether they work as documented is unverified.
 - The setup builder does not yet download .NET, LLVM or the Android SDK/NDK; those tools were installed manually on the PC.

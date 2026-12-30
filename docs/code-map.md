@@ -40,7 +40,7 @@ Every tracked code module, script, test and workflow. No game runtime, game prof
 | `app/src/gfx_android_vulkan.cpp` | Vulkan instance/device through `XR_KHR_vulkan_enable`, swapchain image memory, render-pass clear. | compiled into `libmain.so`; not run on Quest |
 | `app/android/AndroidManifest.xml` | Quest NativeActivity manifest (`com.wuhusportsvr.hello`, versionCode 1, minSdk 29, targetSdk 36, `vr.headtracking`, OpenXR HMD category). | linked into the APK |
 | `app/android/build_apk.py` | CMake/NDK build, `aapt2 link`, add native libs, `zipalign -P 16 4`, `apksigner` sign/verify; debug keystore under `.tools/android/`. | built and verified `dist/android/wuhu-hello-vr-debug.apk` (not run on Quest) |
-| `.github/workflows/ci.yml` | CI on `ubuntu-latest` and `windows-latest`: core CMake build and CTest, Python tool tests, repo check; `setup` job on `windows-latest` with .NET 8; `vr` job (Windows x64, MSVC) builds `app/` and runs `--help`. No ROM. | `core`, `tools`, `windows`, `setup` passed in run #10; `vr` job not yet run |
+| `.github/workflows/ci.yml` | CI on `ubuntu-latest` and `windows-latest`: core CMake build and CTest, Python tool tests, repo check; `setup` job on `windows-latest` with .NET 8; `vr` job (Windows x64, MSVC) builds `app/` and runs `--help`. No ROM. | run #10 passed `core`, `tools`, `windows`, `setup`; run #12 passed all five jobs including `vr` |
 | `reports/README.md` | Report naming and content rules. | documentation |
 
 ## Known
@@ -57,6 +57,6 @@ Every tracked code module, script, test and workflow. No game runtime, game prof
 
 - The core build on the owner's PC used MinGW-w64 GCC 16.2.0 with `-G "MinGW Makefiles"`; MSVC was not run locally (only on the GitHub-hosted runner).
 - The per-step CI logs were not opened; only the run summaries were seen.
-- The `setup` CI job passed in run #10; the new `vr` CI job (MSVC) has not run yet.
+- The `setup` CI job passed in run #10; the `vr` CI job (MSVC build of `app/` and `--help`) passed in run #12 (summary only; step logs not opened).
 - The setup builder window has not been viewed or clicked; only build, core tests and `--verify-tools` were run.
 - The Android shell (`main_android.cpp`, `gfx_android_vulkan.cpp`) is only compiled and packaged; it has not been installed or run on a Quest.
