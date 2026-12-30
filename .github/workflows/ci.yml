@@ -43,6 +43,20 @@ jobs:
       - name: Run setup core tests
         run: dotnet test setup/tests/Setup.Core.Tests/Setup.Core.Tests.csproj -c Release --no-build
 
+  vr:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure hello VR (Windows)
+        run: cmake -S app -B build/app -A x64 -DCMAKE_BUILD_TYPE=Release
+      - name: Build hello VR (Windows)
+        run: cmake --build build/app --config Release --parallel
+      - name: Check hello VR help
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem -Path build/app -Recurse -Filter wuhu_hello_vr.exe | Select-Object -First 1
+          & $exe.FullName --help
+
   windows:
     runs-on: windows-latest
     steps:

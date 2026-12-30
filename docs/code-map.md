@@ -1,6 +1,6 @@
 # Code map
 
-Every tracked code module, script, test and workflow. No game runtime, Quest shell, VR layer, free roam, online transport or setup builder exists yet.
+Every tracked code module, script, test and workflow. No game runtime, game profiles, renderer for games, free roam or online transport exists yet.
 
 | Path | Purpose | Status |
 | --- | --- | --- |
@@ -19,10 +19,10 @@ Every tracked code module, script, test and workflow. No game runtime, Quest she
 | `core/tests/test_main.cpp` | Runs the test suites and returns non-zero on failure. | test support code |
 | `core/tests/core_tests.cpp` | Unit tests for frame round-trip/checksum/validation, report parsing, LED/report/pairing helpers, Quest mapping, snap turn and room codes. | passed in CI on Linux and Windows (run #4) |
 | `tools/__init__.py` | Marks `tools` as a Python package for tests. | support file |
-| `tools/check_repo.py` | Verifies required files, required doc sections, roadmap closing line and absence of artefact-like files. | passed in CI on Linux and Windows |
+| `tools/check_repo.py` | Verifies required files, required doc sections, roadmap closing line and absence of artefact-like files; skips build output and gitignored local data folders (`local/`, `private/`, `data/`, `roms/`, `disc/`, `dumps/`, `extracted/`). | passed in CI on Linux and Windows; passed locally with P0.7 |
 | `tools/validate_disc.py` | Validates an extracted `SP2E01` disc folder (root or one nested folder): reads `sys/boot.bin` header, checks ID/magic, reports layout items and hashes system files. No image or archive parsing. | passed in CI run #6 and on the owner's Windows PC; accepted the real extracted `SP2E01` folder (`P0.4` report) |
 | `tools/tests/__init__.py` | Marks the tool tests package. | support file |
-| `tools/tests/test_check_repo.py` | Checks that the current repo passes and that a missing-doc fixture fails. | passed in CI on Linux and Windows |
+| `tools/tests/test_check_repo.py` | Checks that the current repo passes, that a missing-doc fixture fails, and that local-folder keystores are skipped while root keystores are flagged. | passed locally (15 tool tests, P0.7) |
 | `tools/tests/test_validate_disc.py` | Synthetic extracted-folder tests: accepted/rejected IDs, magic, nested root, missing files, file input and CLI exit codes. | passed in CI run #6 on Linux and Windows |
 | `setup/WuhuSportsVR.Setup.sln` | Solution for the setup builder skeleton: `Setup.Core`, `Setup.App`, `Setup.Core.Tests` (all `net8.0`). | built and tested on the owner's Windows PC (`P0.6`) |
 | `setup/pins/tools.json` | Pinned setup tool downloads: id, name, version, https URL, SHA-256, size, licence, role. One entry (`dtk` 1.9.1, Windows x64). | verified by download on the owner's PC (`P0.6`) |
@@ -31,7 +31,16 @@ Every tracked code module, script, test and workflow. No game runtime, Quest she
 | `setup/src/Setup.Core/KeystorePolicy.cs` | Validates keystore path/alias/passwords (outside repo, `.jks`/`.keystore`, no line breaks) and writes `keystore.properties` only to `local/android/`. | unit tests passed; no real keystore used |
 | `setup/src/Setup.App/Program.cs`, `App.axaml*`, `MainWindow.axaml*` | Avalonia 11.3.24 window shell: tool list, check/download buttons, keystore fields, log. Headless `--verify-tools` path. | builds; window not opened or viewed |
 | `setup/tests/Setup.Core.Tests/*.cs` | xUnit tests for manifest, cache, downloader and keystore rules. | 26/26 passed locally |
-| `.github/workflows/ci.yml` | CI on `ubuntu-latest` and `windows-latest`: core CMake build and CTest, Python tool tests, repo check; `setup` job on `windows-latest` with .NET 8. No ROM. | Linux/Windows jobs passed (runs #4 and #6); setup job not yet run in CI |
+| `app/CMakeLists.txt` | Fetches OpenXR-SDK at the pinned commit (FetchContent) and builds `wuhu_hello_vr` on Windows or `libmain.so` on Android; adds `WINAPI_PARTITION_SYSTEM=1` for MinGW. | built locally on Windows (MinGW) and Android (NDK clang); CI `vr` job added |
+| `app/src/platform.h` | Platform graphics interface, instance extensions and `LogLine` hook. | implemented |
+| `app/src/hello_vr.h`, `app/src/hello_vr.cpp` | OpenXR instance, stereo swapchains, local space, Touch/simple controller actions, frame loop and log lines. | ran 120 frames under Meta XR Simulator 210.0; not run on Quest |
+| `app/src/main_win32.cpp` | Windows command-line entry (`--frames`, `--log-every`, `--timeout-seconds`, `--help`) and stdout logging. | built and run |
+| `app/src/main_android.cpp` | NativeActivity `android_main`: JNI application context, `xrInitializeLoaderKHR`, Android event polling, logcat logging. | compiled into `libmain.so`; not run on Quest |
+| `app/src/gfx_win32_d3d11.cpp` | D3D11 device through `XR_KHR_D3D11_enable`, render-target views per swapchain image, per-eye clear. | ran in simulator |
+| `app/src/gfx_android_vulkan.cpp` | Vulkan instance/device through `XR_KHR_vulkan_enable`, swapchain image memory, render-pass clear. | compiled into `libmain.so`; not run on Quest |
+| `app/android/AndroidManifest.xml` | Quest NativeActivity manifest (`com.wuhusportsvr.hello`, versionCode 1, minSdk 29, targetSdk 36, `vr.headtracking`, OpenXR HMD category). | linked into the APK |
+| `app/android/build_apk.py` | CMake/NDK build, `aapt2 link`, add native libs, `zipalign -P 16 4`, `apksigner` sign/verify; debug keystore under `.tools/android/`. | built and verified `dist/android/wuhu-hello-vr-debug.apk` (not run on Quest) |
+| `.github/workflows/ci.yml` | CI on `ubuntu-latest` and `windows-latest`: core CMake build and CTest, Python tool tests, repo check; `setup` job on `windows-latest` with .NET 8; `vr` job (Windows x64, MSVC) builds `app/` and runs `--help`. No ROM. | `core`, `tools`, `windows`, `setup` passed in run #10; `vr` job not yet run |
 | `reports/README.md` | Report naming and content rules. | documentation |
 
 ## Known
@@ -42,10 +51,12 @@ Every tracked code module, script, test and workflow. No game runtime, Quest she
 - CI run #4 on commit `caf1f7a` passed on both Linux and a GitHub-hosted `windows-latest` runner (MSVC core build/CTest, tool tests, repo check).
 - CI run #6 on commit `480082f` passed after switching the validator to extracted folders (42s).
 - `setup/` was built and its 26 core tests passed on the owner's Windows PC with .NET SDK 8.0.428 (`P0.6`); the Avalonia window was not opened.
+- `P0.7`: the 15 Python tool tests, core tests (1/1) and setup tests (26/26) passed locally. `app/` built with MinGW (`wuhu_hello_vr.exe`) and NDK 30 (`libmain.so` + `libopenxr_loader.so`, packaged into `dist/android/wuhu-hello-vr-debug.apk`). The Windows target ran 120 frames under Meta XR Simulator 210.0.
 
 ## Unknown
 
 - The core build on the owner's PC used MinGW-w64 GCC 16.2.0 with `-G "MinGW Makefiles"`; MSVC was not run locally (only on the GitHub-hosted runner).
 - The per-step CI logs were not opened; only the run summaries were seen.
-- The `setup` CI job has not run yet (added in `P0.6`).
+- The `setup` CI job passed in run #10; the new `vr` CI job (MSVC) has not run yet.
 - The setup builder window has not been viewed or clicked; only build, core tests and `--verify-tools` were run.
+- The Android shell (`main_android.cpp`, `gfx_android_vulkan.cpp`) is only compiled and packaged; it has not been installed or run on a Quest.

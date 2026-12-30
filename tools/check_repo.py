@@ -91,6 +91,13 @@ SKIP_DIRS = {
     ".gradle",
     ".tools",
     ".pytest_cache",
+    "local",
+    "private",
+    "data",
+    "roms",
+    "disc",
+    "dumps",
+    "extracted",
 }
 
 

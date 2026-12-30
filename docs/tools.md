@@ -23,7 +23,7 @@ python tools/validate_disc.py <folder> [--json] [--skip-hash]
 python tools/check_repo.py
 ```
 
-Checks that required root/docs files exist, factual docs contain `## Known` and `## Unknown`, `docs/state.md` has its required sections, the roadmap has its closing task-panel line, and no ROM/artefact/secret-like files are sitting in the working tree. It does not replace code tests.
+Checks that required root/docs files exist, factual docs contain `## Known` and `## Unknown`, `docs/state.md` has its required sections, the roadmap has its closing task-panel line, and no ROM/artefact/secret-like files are sitting in the working tree. It skips build output folders and the gitignored local data folders (`local/`, `private/`, `data/`, `roms/`, `disc/`, `dumps/`, `extracted/`). It does not replace code tests.
 
 ## Python tool tests
 
@@ -43,12 +43,35 @@ Windows x64 .NET 8 solution with an Avalonia 11.3.24 window (`Setup.App`), a UI-
 - Keystore handling: the builder validates a `.jks`/`.keystore` path (must exist, non-empty, outside the repository), alias, store password and key password, rejects line breaks, and writes Android `keystore.properties` text only to `local/android/keystore.properties` (gitignored through `local/`). It does not create, read into, or sign with a keystore yet.
 - The Avalonia window has tool list, Check tools, Download missing tools, keystore fields and buttons, and a log box. The window has not been opened or viewed yet.
 
-## Meta XR Simulator (planned PC dev loop)
+## OpenXR hello VR target (`app/`)
 
-Not a repo tool and not set up yet. Meta's Windows download page describes Meta XR Simulator (version 210.0 when checked) as a lightweight OpenXR runtime that simulates Meta VR devices at the OpenXR API level. Meta's setup notes say native OpenXR desktop builds can run under it, with simulated head tracking and Quest Touch controller input from keyboard and mouse.
+`app/` builds the original C++20 OpenXR hello VR target. The same frame loop runs on two platform targets:
 
-- `P0.7` adds a Windows OpenXR build target so the app can be tried without a headset.
-- Useful before 4 January for functional checks of menus, input mapping, stereo output and the free-roam scene.
+- Windows x64 (`wuhu_hello_vr.exe`, D3D11 through `XR_KHR_D3D11_enable`) for Meta XR Simulator. Flags: `--frames N` (0 = run until the runtime ends the session), `--log-every N` (default 72), `--timeout-seconds N` (0 = none), `--help`. Exit 0 on an orderly exit; 1 on OpenXR/platform failure or timeout; 2 on a bad argument.
+- Android arm64 (`libmain.so` with `libopenxr_loader.so`, Vulkan through `XR_KHR_vulkan_enable`, `android.app.NativeActivity` shell) for Quest. No Java/Kotlin code yet.
+
+CMake fetches OpenXR-SDK at the pinned commit into the build tree (`-DFETCHCONTENT_SOURCE_DIR_OPENXR_SDK=<path>` reuses a local checkout). The app logs runtime, system, blend mode, swapchain formats, eye swapchain sizes, session state changes, head pose, left/right grip pose validity and trigger values.
+
+## Quest shell APK (`app/android/build_apk.py`)
+
+```text
+python app/android/build_apk.py --sdk <ANDROID_SDK> [--ndk <dir>] [--build-tools <dir>] [--api 36]
+    [--build-dir build/android] [--out-dir dist/android] [--name wuhu-hello-vr-debug.apk]
+    [--generator <cmake generator>] [--openxr-sdk <dir>]
+    [--keystore <file> --ks-pass <pass> --key-alias <alias> [--key-pass <pass>]]
+```
+
+- Builds `libmain.so` and `libopenxr_loader.so` for `arm64-v8a` with CMake and the NDK toolchain (`ANDROID_PLATFORM=android-29`), links `app/android/AndroidManifest.xml` with `aapt2`, adds both libraries uncompressed, aligns with `zipalign -f -P 16 4` and signs/verifies with `apksigner`.
+- Without `--keystore`, it generates a disposable debug keystore under `.tools/android/debug.keystore` (gitignored) and signs with alias `androiddebugkey`, passwords `android`. The script finds `keytool` on PATH, in `JAVA_HOME` or in standard JDK folders.
+- Output goes to `dist/android/` (gitignored). The APK has not been installed or run on a Quest; do not share it.
+
+## Meta XR Simulator (PC dev loop)
+
+Installed on the owner's PC in `P0.7`: Meta XR Simulator 210.0, downloaded from Meta's Windows download page as an MSI and extracted with `msiexec /a` into the user-profile folder listed in `AGENTS.md` (not installed system-wide). The bundled Windows App Runtime 1.5 `Main` and `DDLM` MSIX packages must be added for the current user with `Add-AppxPackage`; without them the frontend shows "This application could not be started" and logs "Timeout exceeded waiting for critical components to be ready".
+
+- Start the frontend with `npx --yes metavr@latest xrsim app launch --app-path <...>\MetaXRSimulator.exe --wait-timeout 40`; it listens on `127.0.0.1:33794` and `[::1]:33794`. Stop it with `npx --yes metavr@latest xrsim app quit`. `metavr` is Meta's CLI fetched with `npx`; it is not a project dependency.
+- Run the hello VR target with `XR_RUNTIME_JSON=<simulator>\meta_openxr_simulator.json build/app/wuhu_hello_vr.exe --frames 120 --timeout-seconds 60 --log-every 30`. `XR_RUNTIME_JSON` selects the runtime for that process only; the HKLM `ActiveRuntime` registry value is not changed and the simulator's `activate_simulator.ps1` (needs admin) was not used.
+- Simulator 210.0 presents `Meta Quest 3` (vendor 10291), blend modes `OPAQUE` and `ALPHA_BLEND`, and D3D11 swapchains at 1680x1760 per eye for this app.
 - Not a Quest emulator: it does not run the Android APK, Quest OS, Android Bluetooth HID, or give valid Quest frame-rate, thermal or foveation results. Simulator input and shader results can differ from device.
 - Official pages: `https://developers.meta.com/vr/downloads/package/meta-xr-simulator-windows/` and Meta's "Meta XR Simulator" skill in `meta-quest/agentic-tools`.
 
@@ -56,16 +79,16 @@ Not a repo tool and not set up yet. Meta's Windows download page describes Meta 
 
 - Tool flags and exit codes above match the code in `tools/`.
 - `validate_disc.py` uses only the Python standard library.
-- `.github/workflows/ci.yml` runs the core and tool checks on `ubuntu-latest` and `windows-latest`. The Windows job passed in CI run #4; the extracted-folder validator tests passed on both platforms in run #6 (GitHub-hosted runners only; the owner's PC has not run them).
-- Meta XR Simulator facts above come from Meta's download page and Meta's public setup notes; the simulator has not been installed or run for this project.
+- `.github/workflows/ci.yml` runs the core and tool checks on `ubuntu-latest` and `windows-latest`, the setup builder job on `windows-latest`, and a `vr` job on `windows-latest` that builds `app/` with MSVC and runs `--help`.
+- The owner's local Windows PC ran the safety net with MinGW-w64 GCC 16.2.0 and CMake 4.5.2 (`-G "MinGW Makefiles"`); no MSVC is installed there. On 2026-12-30 (base `ff5ca31`) the 15 Python tool tests, repo check, core tests (1/1) and setup tests (26/26) passed.
+- `tools/validate_disc.py` accepted the owner's real extracted `SP2E01` folder (`DATA/sys/boot.bin`, all layout items present); see `reports/20261229-p0.4-sp2e01-intake.md`.
+- Setup builder (`P0.6`): pinned downloads, SHA-256 cache and keystore checks; `--verify-tools` downloaded and verified the pinned `dtk` 1.9.1 on the owner's PC. The window has not been opened or viewed.
+- `app/` built with MinGW (`wuhu_hello_vr.exe`, also from a fresh FetchContent checkout of OpenXR-SDK) and with NDK 30 (APK built, aligned, v3 debug-signed). The Windows target ran 120 frames under Meta XR Simulator 210.0 with D3D11 and valid Touch grip poses; see `reports/20261230-p0.7-openxr-hello-vr.md`.
 
 ## Unknown
 
-- Exact install path, runtime activation method and OpenXR startup flags on the owner's PC.
-- Whether window simulator input works with our OpenXR action bindings without extra configuration.
-- The owner's local Windows PC ran the safety net on 2026-12-29 with MinGW-w64 GCC 16.2.0 and CMake 4.5.2 (`-G "MinGW Makefiles"`); no MSVC is installed there.
-- `tools/validate_disc.py` accepted the owner's real extracted `SP2E01` folder (`DATA/sys/boot.bin`, all layout items present); see `reports/20261229-p0.4-sp2e01-intake.md`.
-- Only the setup builder skeleton exists (`P0.6`): pinned downloads, SHA-256 cache and keystore checks. Android build scripts, APK signing and device commands do not exist yet.
-- `--verify-tools` downloaded and verified the pinned `dtk` 1.9.1 on the owner's PC (SHA-256 matched the pin; second run used the cache).
-- The setup builder window has not been opened or viewed.
-- No APK build commands exist yet; the setup builder does not yet download .NET, LLVM or Android SDK/NDK.
+- Whether the Quest shell APK starts on a Quest 3S; it was not installed or run. No Android emulator or device commands exist or were tested.
+- Whether the `vr` CI job (MSVC) passes; it was added in `P0.7` and not yet run.
+- Whether the Touch trigger float reads correctly in the simulator and whether the simulator's rendered stereo image matches the cleared eye colors; not checked (the app log was the only check).
+- System-wide simulator activation (registry `ActiveRuntime`) and the `activate_simulator.ps1` script were not used; whether they work as documented is unverified.
+- The setup builder does not yet download .NET, LLVM or the Android SDK/NDK; those tools were installed manually on the PC.

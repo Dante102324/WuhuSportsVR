@@ -6,7 +6,7 @@ Pins were recorded in task `P0.5` on 2026-12-29 from the GitHub REST API (defaul
 
 ## Vendored or linked code
 
-None vendored or linked yet. General infrastructure is allowed by the clean-room rules. "Planned" means recorded as a source and pin only; no code is in this repository.
+No third-party source code is vendored. "Planned" means recorded as a source and pin only; "used" means linked or built during the task named in Status. General infrastructure is allowed by the clean-room rules.
 
 | Component | Repository | Role | Licence (confirmed) | Pin | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -15,7 +15,7 @@ None vendored or linked yet. General infrastructure is allowed by the clean-room
 | aurora (upstream reference) | `encounter/aurora` | Upstream of the fork | MIT | `f77492f74b0a81895511220bafa6bdc7e8bb9734` (2026-11-05) | reference |
 | Dawn | `google/dawn` | WebGPU/Vulkan implementation used by aurora | BSD-3-Clause | `e27bc90592786ed47deb01b997824b86bfdf9c78` (2026-12-29) | planned |
 | SDL3 | `libsdl-org/SDL` | Window, input and platform layer | zlib | `a7cbb592391756d3e698b8600ba61ff068d489a0` (2026-12-29, `main`) | planned |
-| OpenXR loader | `KhronosGroup/OpenXR-SDK` | OpenXR API loader | Apache-2.0 | `955db1688a7e783c24a3a6bf48f9ebef203715b9` (OpenXR SDK 1.1.67, 2026-12-28) | planned |
+| OpenXR loader | `KhronosGroup/OpenXR-SDK` | OpenXR API loader and headers | Apache-2.0 | `955db1688a7e783c24a3a6bf48f9ebef203715b9` (OpenXR SDK 1.1.67, 2026-12-28) | used in `P0.7` (fetched during the build at the pin; not vendored) |
 | Jolt Physics | `jrouwe/JoltPhysics` | Free-roam collision and vehicles | MIT | `89f6709ac5f0b6fdcde58a0adab966ca74ed3fda` (2026-12-29) | planned |
 | meshoptimizer | `zeux/meshoptimizer` | LODs and mesh processing | MIT | `f2b5da2c1fbc763a63f273c0f26fcf7e99e974ce` (2026-12-29) | planned |
 | libdatachannel | `paullouisageneau/libdatachannel` | Online transport (ICE, DTLS, data channels) | MPL-2.0 | `93d430e7a84e552de55c8d39a3a4ce74e11b017c` (2026-12-29) | planned |
@@ -24,7 +24,8 @@ None vendored or linked yet. General infrastructure is allowed by the clean-room
 
 Notes:
 
-- The setup builder (`P0.6`) references Avalonia 11.3.24, Avalonia.Desktop 11.3.24 and Avalonia.Themes.Fluent 11.3.24 (MIT) from NuGet, and test-only packages xUnit 2.9.3, xunit.runner.visualstudio 2.8.2 and Microsoft.NET.Test.Sdk 17.11.1. No other third-party code is linked yet.
+- The setup builder (`P0.6`) references Avalonia 11.3.24, Avalonia.Desktop 11.3.24 and Avalonia.Themes.Fluent 11.3.24 (MIT) from NuGet, and test-only packages xUnit 2.9.3, xunit.runner.visualstudio 2.8.2 and Microsoft.NET.Test.Sdk 17.11.1.
+- `P0.7`: `app/CMakeLists.txt` fetches OpenXR-SDK at the pinned commit with CMake FetchContent into the build tree; `-DFETCHCONTENT_SOURCE_DIR_OPENXR_SDK=<path>` reuses a local checkout. The Windows target statically links the OpenXR loader; the Android target packages `libopenxr_loader.so`. The MinGW build adds `WINAPI_PARTITION_SYSTEM=1` because MinGW's `winapifamily.h` lacks it and the loader builds with `-Werror=undef`. No OpenXR-SDK source is in git.
 - Wiicompiled's own `THIRD-PARTY-NOTICES.md` lists transitive components it uses: Dolphin data files and Riivolution port (GPL-2.0-or-later), pugixml (MIT), Crypto++ 8.9.0 (Boost Software License 1.0), toml11 4.4.0 (MIT), YamlDotNet (MIT), libco (ISC), Mbed TLS 3.6.7 (Apache-2.0 or GPL-2.0-or-later), DirectXShaderCompiler (NCSA), libusb (LGPL-2.1-or-later, linked into SDL on Windows), Abseil (Apache-2.0), Dear ImGui (MIT), {fmt} (MIT), xxHash (BSD-2-Clause), zlib (zlib), libpng (PNG Reference Library License v2), FreeType 2.14.3 (FreeType License), Zstandard 1.5.7 (BSD-3-Clause), SQLite (public domain), Tracy (BSD-3-Clause), C++/WinRT (MIT), nodtool (MIT or Apache-2.0), magic_enum (MIT, in aurora), libogc-derived SRAM structures (zlib-style, in aurora). Which of these are needed on Android is `Unknown`; confirm when linking.
 - Wiicompiled builds with a fetched prebuilt Dawn `v20260603.191052` and SDL 3.4.4. Whether the pinned Dawn and SDL commits work with the pinned aurora fork is `Unknown`; check in `P0.7`.
 - MPL-2.0 (libdatachannel, libjuice) is compatible with GPL-3.0 through its secondary-licence clause; the MPL files stay under MPL-2.0.
@@ -41,9 +42,9 @@ These are setup-time tools and are not bundled unless stated:
 
 Other platform tools, not pinned as sources:
 
-- Meta XR Simulator (Meta) for no-headset OpenXR functional testing on Windows; proprietary Meta tool, not redistributed. Windows version 210.0 was listed on Meta's download page when checked.
-- .NET 8 SDK for the Wiicompiled translator and planned setup builder.
-- Android SDK/NDK and JDK for building the Quest app.
+- Meta XR Simulator (Meta) for no-headset OpenXR functional testing on Windows; proprietary Meta tool, not redistributed. Version 210.0 was downloaded on 2026-12-30 from Meta's Windows download page (MSI SHA-256 `e6626fcbc3ef18ad9aa25555a4a73d95339f8f7879fe5982a3c7a6bdded01024`) and extracted with `msiexec /a` on the owner's PC. Its bundled Windows App Runtime 1.5 `Main` and `DDLM` MSIX packages were added for the current user; without them the frontend fails to start.
+- .NET 8 SDK for the Wiicompiled translator and setup builder.
+- Android command-line tools 24.0 (build 17093898), `platforms/android-36`, `build-tools/36.0.0`, NDK `30.0.16248370` and the JDK already on the owner's PC (27.0.1.1) build the Quest shell APK. These are local tools, not redistributed and not yet pinned in `setup/pins/tools.json`. No Gradle or Android Studio is used.
 - CMake, Ninja or Make, and a C++20 compiler.
 
 ## Documentation references

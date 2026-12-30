@@ -22,6 +22,7 @@ Wuhu Sports VR is a clean-room, standalone Meta Quest 3S app that recompiles Wii
 ```text
 AGENTS.md, CLAUDE.md, README.md, LICENSE, THIRD-PARTY.md   entry points, rules, licence, dependency record
 core/        original C++20 library and tests (input, comfort, room codes)
+app/         OpenXR hello VR target (Windows D3D11, Android Vulkan NativeActivity shell) and APK build script
 tools/       Python repo checks, extracted disc folder validator, tests
 docs/        state, roadmap, architecture, formats, code map, tools, data, clean-room rules, reports, handoff
 reports/     curated text verification reports (no raw logs or binaries)
@@ -38,6 +39,9 @@ Filled in by the owner or a PC agent. Unfilled entries stay as placeholders; ask
 | Extracted US combo disc folder (`SP2E01`, from the owner's `.wbfs`; wrapper folder whose `DATA/` child holds `sys/boot.bin` and `files/`; keep outside the repo or under `local/`) | `C:\users\dante\ExtractedROM` |
 | vWii FaceLib / Mii export | `<VWII_FACELIB_DIR>` |
 | APK signing keystore (once the builder exists) | `<KEYSTORE_PATH>` |
+| Android SDK/NDK (`P0.7`, installed manually; `platforms/android-36`, `build-tools/36.0.0`, `ndk/30.0.16248370`) | `C:\Users\dante\Android\Sdk` |
+| JDK 27 (`java`, and `keytool` which is not on PATH) | `C:\Program Files\Java\jdk-27.0.1.1\bin` |
+| Meta XR Simulator 210.0 (`P0.7`, extracted with `msiexec /a`, not installed system-wide; runtime manifest `meta_openxr_simulator.json`) | `C:\Users\dante\MetaXRSimulator\PFiles\MetaXRSimulator\v210.0` |
 
 If a placeholder is still unfilled, ask the owner for that value on the PC and record it in this file and in [docs/handoff-prompt.md](docs/handoff-prompt.md). Never commit the files themselves.
 
