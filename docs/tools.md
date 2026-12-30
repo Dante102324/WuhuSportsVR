@@ -17,6 +17,20 @@ python tools/validate_disc.py <folder> [--json] [--skip-hash]
 - Exit code `0` = accepted, `2` = read but rejected, `1` = input error (not a folder, no `sys/boot.bin`, unreadable).
 - Does not read game files under `files/`, does not unpack archives, and does not read `.wbfs`, `.iso`, `.rvz` or other image/container files. The dump must already be extracted.
 
+## `tools/analyze_exec.py`
+
+Own analysis of an `SP2E01` game executable (a DOL file); no ROM data is written into the repo.
+
+```text
+python tools/analyze_exec.py <dol> [--files-root <extracted DATA/files>] [--out <dir>] [--dtk <path>] [--no-functions]
+```
+
+- Reads the DOL header: text/data section table (address, size, file offset), BSS address/size and entry point; prints SHA-256, SHA-1, MD5 and CRC32 of the file.
+- Extracts printable ASCII strings (4+ characters). With `--files-root`, lists scene folder names (folders in the extracted tree whose name contains `Scene`) that occur in the executable; without it, takes names of the form `<Name>Scene/` from the strings. Also lists `.brres` model strings and `.carc`/`.arc` archive strings. Strings can contain leading bytes from adjacent data.
+- Function map: uses the pinned dtk 1.9.1 (`dtk dol split`) on a temporary copy of the DOL and parses its `.fn fn_<address>` labels. dtk is taken from `.tools/setup/dtk/1.9.1/` unless `--dtk` is given; `--no-functions` skips it. The map is address-based only (no semantic names).
+- Output goes to `--out` (default `local/analysis/<dol name>`, gitignored): `summary.json`, `functions.tsv`, `scenes.txt`, `object_refs.txt`. The dtk split folder is removed after parsing. Exit 0 on success, 1 on bad input or a dtk failure.
+- Run on the real executables (`P1.1`): Wii Sports `US/sys/sports/SportsPackUP.dol` and Wii Sports Resort `US/sys/resort/WiiSports2P.dol` under `<extracted>/DATA/files`.
+
 ## `tools/check_repo.py`
 
 ```text
@@ -27,7 +41,7 @@ Checks that required root/docs files exist, factual docs contain `## Known` and 
 
 ## Python tool tests
 
-`tools/tests/` contains `unittest` cases for the two tools. They use synthetic data and extracted-folder fixtures, and need no ROM. CI runs them from the repository root.
+`tools/tests/` contains `unittest` cases for the three tools (`check_repo`, `validate_disc`, `analyze_exec`). They use synthetic data, DOL fixtures and extracted-folder fixtures, and need no ROM. CI runs them from the repository root.
 
 ## Core tests
 
@@ -85,6 +99,7 @@ Installed on the owner's PC in `P0.7`: Meta XR Simulator 210.0, downloaded from 
 - Setup builder (`P0.6`): pinned downloads, SHA-256 cache and keystore checks; `--verify-tools` downloaded and verified the pinned `dtk` 1.9.1 on the owner's PC. The window has not been opened or viewed.
 - `app/` built with MinGW (`wuhu_hello_vr.exe`, also from a fresh FetchContent checkout of OpenXR-SDK) and with NDK 30 (APK built, aligned, v3 debug-signed). The Windows target ran 120 frames under Meta XR Simulator 210.0 with D3D11 and valid Touch grip poses; see `reports/20261230-p0.7-openxr-hello-vr.md`.
 - GitHub Actions run #12 on commit `4931a6b` (`P0.7`) passed all five jobs: `core`, `tools`, `windows`, `setup` and the new `vr` job (MSVC build of `app/` and `wuhu_hello_vr.exe --help`); step logs were not opened.
+- `P1.1`: 26 Python tool tests (15 old + 11 analyzer tests), repo check, core CTest 1/1 and setup tests 26/26 passed locally. `tools/analyze_exec.py` ran on both real game DOLs (exit 0) with the pinned dtk 1.9.1; results in `reports/20261230-p1.1-sp2e01-executables.md`.
 
 ## Unknown
 
@@ -92,3 +107,4 @@ Installed on the owner's PC in `P0.7`: Meta XR Simulator 210.0, downloaded from 
 - Whether the Touch trigger float reads correctly in the simulator and whether the simulator's rendered stereo image matches the cleared eye colors; not checked (the app log was the only check).
 - System-wide simulator activation (registry `ActiveRuntime`) and the `activate_simulator.ps1` script were not used; whether they work as documented is unverified.
 - The setup builder does not yet download .NET, LLVM or the Android SDK/NDK; those tools were installed manually on the PC.
+- Semantic names of functions in the two game DOLs and runtime scene/object load behaviour; `P1.1` gives address-based maps and static string lists only. dtk gap and pad symbols are not functions.

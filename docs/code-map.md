@@ -21,8 +21,10 @@ Every tracked code module, script, test and workflow. No game runtime, game prof
 | `tools/__init__.py` | Marks `tools` as a Python package for tests. | support file |
 | `tools/check_repo.py` | Verifies required files, required doc sections, roadmap closing line and absence of artefact-like files; skips build output and gitignored local data folders (`local/`, `private/`, `data/`, `roms/`, `disc/`, `dumps/`, `extracted/`). | passed in CI on Linux and Windows; passed locally with P0.7 |
 | `tools/validate_disc.py` | Validates an extracted `SP2E01` disc folder (root or one nested folder): reads `sys/boot.bin` header, checks ID/magic, reports layout items and hashes system files. No image or archive parsing. | passed in CI run #6 and on the owner's Windows PC; accepted the real extracted `SP2E01` folder (`P0.4` report) |
+| `tools/analyze_exec.py` | Own SP2E01 executable analysis: DOL header (entry point, BSS, sections), SHA-256/SHA-1/MD5/CRC32, printable strings, scene folder and model/archive references, and an address-based function map via the pinned dtk `dol split`. Writes `summary.json`, `functions.tsv`, `scenes.txt`, `object_refs.txt` to `--out` (default `local/analysis/<name>`, gitignored). | ran on both real game DOLs on the owner's PC (`P1.1`) |
 | `tools/tests/__init__.py` | Marks the tool tests package. | support file |
-| `tools/tests/test_check_repo.py` | Checks that the current repo passes, that a missing-doc fixture fails, and that local-folder keystores are skipped while root keystores are flagged. | passed locally (15 tool tests, P0.7) |
+| `tools/tests/test_check_repo.py` | Checks that the current repo passes, that a missing-doc fixture fails, and that local-folder keystores are skipped while root keystores are flagged. | passed locally (P0.7, P1.1) |
+| `tools/tests/test_analyze_exec.py` | Synthetic DOL tests: header parsing, hashes, strings, scene discovery with/without a `files/` root, object refs, dtk asm label parsing and CLI paths. | passed locally (26 tool tests with P1.1) |
 | `tools/tests/test_validate_disc.py` | Synthetic extracted-folder tests: accepted/rejected IDs, magic, nested root, missing files, file input and CLI exit codes. | passed in CI run #6 on Linux and Windows |
 | `setup/WuhuSportsVR.Setup.sln` | Solution for the setup builder skeleton: `Setup.Core`, `Setup.App`, `Setup.Core.Tests` (all `net8.0`). | built and tested on the owner's Windows PC (`P0.6`) |
 | `setup/pins/tools.json` | Pinned setup tool downloads: id, name, version, https URL, SHA-256, size, licence, role. One entry (`dtk` 1.9.1, Windows x64). | verified by download on the owner's PC (`P0.6`) |
@@ -52,6 +54,7 @@ Every tracked code module, script, test and workflow. No game runtime, game prof
 - CI run #6 on commit `480082f` passed after switching the validator to extracted folders (42s).
 - `setup/` was built and its 26 core tests passed on the owner's Windows PC with .NET SDK 8.0.428 (`P0.6`); the Avalonia window was not opened.
 - `P0.7`: the 15 Python tool tests, core tests (1/1) and setup tests (26/26) passed locally. `app/` built with MinGW (`wuhu_hello_vr.exe`) and NDK 30 (`libmain.so` + `libopenxr_loader.so`, packaged into `dist/android/wuhu-hello-vr-debug.apk`). The Windows target ran 120 frames under Meta XR Simulator 210.0.
+- `P1.1`: the 26 Python tool tests (including 11 new analyzer tests), repo check, core tests (1/1) and setup tests (26/26) passed locally. `tools/analyze_exec.py` ran on both real game DOLs with the pinned dtk 1.9.1; the maps and lists went to `local/analysis/` and are not tracked.
 
 ## Unknown
 

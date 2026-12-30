@@ -76,7 +76,7 @@ This builds `libmain.so` and `libopenxr_loader.so` for `arm64-v8a`, links the ma
 | --- | --- |
 | `core/` | Original C++20 library and unit tests: Wii input frames, Wiimote report parsing, Quest controller mapping, comfort turning, room codes. |
 | `app/` | OpenXR hello VR target: shared OpenXR frame loop, Windows D3D11 backend, Android Vulkan backend and NativeActivity shell, APK build script. No game code. |
-| `tools/` | Python repo checks, disc header validator, and their tests. |
+| `tools/` | Python repo checks, disc header validator, game executable analyzer, and their tests. |
 | `setup/` | Windows setup builder skeleton: .NET 8 Avalonia app, core library, tests and pinned tool list. No APK build yet. |
 | `docs/` | Rules, state, architecture, formats, code map, roadmap and handoff material. |
 | `reports/` | Curated text verification reports. No raw logs or binary captures. |

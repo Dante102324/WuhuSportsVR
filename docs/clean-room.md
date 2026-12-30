@@ -25,7 +25,7 @@ The owner wants Wuhu Sports VR built from the ground up, not copied from other p
 ## Known
 
 - `core/` is original code. The Wiimote report bit layout, report IDs, LED/rumble report bytes and pairing PIN reversal follow WiiBrew's public "Wiimote" page.
-- No third-party source code is currently vendored. Pins and confirmed licences are in `THIRD-PARTY.md` (`P0.5`). The setup builder (`setup/`, `P0.6`) links Avalonia 11.3.24 (MIT) and test packages from NuGet; its pinned `dtk` download is verified by SHA-256 into a gitignored cache. The hello VR target (`app/`, `P0.7`) fetches OpenXR-SDK (Apache-2.0) at its pinned commit during the build and links it; the source stays in the build tree.
+- No third-party source code is currently vendored. Pins and confirmed licences are in `THIRD-PARTY.md` (`P0.5`). The setup builder (`setup/`, `P0.6`) links Avalonia 11.3.24 (MIT) and test packages from NuGet; its pinned `dtk` download is verified by SHA-256 into a gitignored cache. The hello VR target (`app/`, `P0.7`) fetches OpenXR-SDK (Apache-2.0) at its pinned commit during the build and links it; the source stays in the build tree. `P1.1` analyses the two game DOLs with our own `tools/analyze_exec.py` and the pinned dtk tool; function labels are dtk's automatic `fn_<address>` names, no maps or names come from other game projects, and game-derived maps and lists stay in the gitignored `local/` folder.
 
 ## Unknown
 
